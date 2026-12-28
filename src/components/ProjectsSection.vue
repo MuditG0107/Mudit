@@ -52,7 +52,22 @@ const filteredProjects = computed(() =>
   projects.filter((p) => matchesFilter(p, activeFilter.value))
 )
 
-const trackHeight = computed(() => (isDesktop.value ? '380vh' : '350svh'))
+const cardScrollVh = computed(
+  () => Math.max(0, filteredProjects.value.length - 1) * (isDesktop.value ? 42 : 38)
+)
+const tailVh = 95
+const scrollableVh = computed(() => cardScrollVh.value + tailVh)
+const trackHeight = computed(() => `${100 + scrollableVh.value}${isDesktop.value ? 'vh' : 'svh'}`)
+const contentEnd = computed(() =>
+  filteredProjects.value.length <= 1
+    ? 0.08
+    : Number((cardScrollVh.value / scrollableVh.value).toFixed(3))
+)
+const exitStart = computed(() =>
+  filteredProjects.value.length <= 1
+    ? 0.34
+    : Number(((cardScrollVh.value + 30) / scrollableVh.value).toFixed(3))
+)
 
 const activeFloat = (cp) => cp * Math.max(0, filteredProjects.value.length - 1)
 
@@ -81,9 +96,8 @@ const syncScroll = (cp, scrollTo) => {
     else if (direction < 0 && delta < -0.14) targetIdx = base - 1
     const max = filteredProjects.value.length - 1
     targetIdx = Math.min(max, Math.max(0, targetIdx))
-    const targetCp = max > 0 ? targetIdx / max : 0
-    if (Math.abs(currentCp - targetCp) > 0.012 && currentScrollTo) {
-      currentScrollTo(targetCp, true)
+    if (Math.abs(currentCp - (max > 0 ? targetIdx / max : 0)) > 0.012 && currentScrollTo) {
+      goToIndex(targetIdx, currentScrollTo)
     }
   }, delay)
 }
@@ -149,10 +163,16 @@ const goToIndex = (idx, scrollTo, fromFloatOverride = null) => {
 
 const selectFilter = async (filter, scrollTo) => {
   if (snapTimer) clearTimeout(snapTimer)
-  filterLockUntil = performance.now() + 300
+  cancelCardAnim()
+  if (releaseRafId) {
+    cancelAnimationFrame(releaseRafId)
+    releaseRafId = 0
+  }
+  dragVisualOffsetPx.value = 0
+  filterLockUntil = performance.now() + 450
   activeFilter.value = filter
   await nextTick()
-  if (scrollTo && filteredProjects.value.length > 1) {
+  if (scrollTo) {
     currentCp = 0
     scrollTo(0, false)
   }
@@ -287,8 +307,8 @@ onBeforeUnmount(() => {
     exit-direction="right"
     enter-from="bottom-right"
     :overlap-prev="true"
-    :content-end="0.68"
-    :exit-start="0.82"
+    :content-end="contentEnd"
+    :exit-start="exitStart"
     :z-index="3"
   >
     <template #default="{ contentProgress, enter, scrollTo }">

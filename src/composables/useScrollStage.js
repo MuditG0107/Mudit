@@ -85,7 +85,12 @@ export const scrollByInstant = (deltaY) => {
 
 export const scrollToStageProgress = (el, targetProgress, smooth = true) => {
   if (!el || typeof window === 'undefined') return
-  const vh = window.innerHeight || 1
+  const stickyChild = el.firstElementChild
+  const vh =
+    (stickyChild && stickyChild.offsetHeight) ||
+    document.documentElement.clientHeight ||
+    window.innerHeight ||
+    1
   const top = el.getBoundingClientRect().top + window.scrollY
   const scrollable = Math.max(1, el.offsetHeight - vh)
   const y = top + scrollable * clamp(targetProgress, 0, 1)

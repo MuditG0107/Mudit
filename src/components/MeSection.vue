@@ -12,7 +12,9 @@ import Icon from './Icon.vue'
 const isDesktop = useMediaQuery('(min-width: 1024px)')
 const mobileContentRef = ref(null)
 const mobileExit = ref(0)
+const lockedVh = ref(0)
 const reducedMotion = ref(false)
+let lastViewportW = 0
 let rafId = 0
 
 const handsCutout = computed(
@@ -85,6 +87,15 @@ const onScroll = () => {
   if (!rafId) rafId = requestAnimationFrame(updateMobileExit)
 }
 
+const onResize = () => {
+  const w = window.innerWidth
+  if (Math.abs(w - lastViewportW) > 2) {
+    lastViewportW = w
+    lockedVh.value = window.innerHeight
+  }
+  onScroll()
+}
+
 const mobilePortraitStyle = computed(() => {
   if (reducedMotion.value) return { opacity: '0.36', visibility: 'visible' }
   const op = Math.max(0, (1 - mobileExit.value * 1.25) * 0.36)
@@ -116,14 +127,16 @@ const mobileShimmerStyle = computed(() => {
 
 onMounted(() => {
   reducedMotion.value = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  lastViewportW = window.innerWidth
+  lockedVh.value = window.innerHeight
   updateMobileExit()
   window.addEventListener('scroll', onScroll, { passive: true })
-  window.addEventListener('resize', onScroll, { passive: true })
+  window.addEventListener('resize', onResize, { passive: true })
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
-  window.removeEventListener('resize', onScroll)
+  window.removeEventListener('resize', onResize)
   if (rafId) cancelAnimationFrame(rafId)
 })
 </script>
@@ -291,8 +304,8 @@ onBeforeUnmount(() => {
 
   <section v-else id="me" class="relative z-[1] overflow-x-clip">
     <div
-      class="pointer-events-none fixed inset-0 z-0 flex items-center justify-center overflow-hidden"
-      :style="mobilePortraitStyle"
+      class="pointer-events-none fixed inset-x-0 top-0 z-0 flex items-center justify-center overflow-hidden"
+      :style="[mobilePortraitStyle, { height: lockedVh ? `${lockedVh}px` : '100svh' }]"
       aria-hidden="true"
     >
       <div class="hero-ambient pointer-events-none absolute inset-0" />

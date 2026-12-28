@@ -27,6 +27,9 @@ let tlDragDist = 0
 let tlGestureLocked = null
 let tlSuppressClick = false
 let tlSuppressClearTimer = null
+let tabDownX = 0
+let tabDownY = 0
+let tabSwitchedOnUp = false
 
 const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v))
 const range = (p, start, end) => clamp((p - start) / Math.max(0.0001, end - start), 0, 1)
@@ -141,6 +144,43 @@ const onTimelineWheel = (e) => {
   }
 }
 
+const resetDragState = () => {
+  tlPointerDown = false
+  isTimelineDragging.value = false
+  tlPointerId = null
+  tlGestureLocked = null
+  tlSuppressClick = false
+  if (tlSuppressClearTimer) clearTimeout(tlSuppressClearTimer)
+}
+
+const selectMobileTab = (tab) => {
+  mobileTab.value = tab
+  manualWorkIdx.value = null
+  manualLeadIdx.value = null
+  resetDragState()
+}
+
+const onTabPointerDown = (e) => {
+  tabDownX = e.clientX
+  tabDownY = e.clientY
+  tabSwitchedOnUp = false
+}
+
+const onTabPointerUp = (e, tab) => {
+  if (Math.hypot(e.clientX - tabDownX, e.clientY - tabDownY) < 12) {
+    tabSwitchedOnUp = true
+    selectMobileTab(tab)
+  }
+}
+
+const onTabClick = (tab) => {
+  if (tabSwitchedOnUp) {
+    tabSwitchedOnUp = false
+    return
+  }
+  selectMobileTab(tab)
+}
+
 const openMore = (item) => {
   expandedItem.value = item
 }
@@ -153,9 +193,13 @@ const onKeydown = (e) => {
   if (e.key === 'Escape' && expandedItem.value) closeMore()
 }
 
-onMounted(() => window.addEventListener('keydown', onKeydown))
+onMounted(() => {
+  window.addEventListener('keydown', onKeydown)
+  window.addEventListener('blur', resetDragState)
+})
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown)
+  window.removeEventListener('blur', resetDragState)
   if (tlSuppressClearTimer) clearTimeout(tlSuppressClearTimer)
 })
 </script>
@@ -459,35 +503,41 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
-        <div
-          class="select-none space-y-4 md:hidden"
-          style="touch-action: pan-y"
-          @pointerdown="onTimelinePointerDown"
-          @pointermove="onTimelinePointerMove"
-          @pointerup="onTimelinePointerUp"
-          @pointercancel="onTimelinePointerUp"
-          @click.capture="onTimelineClickCapture"
-        >
+        <div class="space-y-4 md:hidden">
           <div class="liquid-glass grid grid-cols-2 gap-1.5 rounded-[20px] p-1">
             <button
               type="button"
-              data-no-drag
-              @click="mobileTab = 'work'"
-              class="relative z-10 min-h-[40px] rounded-2xl text-xs font-semibold transition"
+              style="touch-action: manipulation"
+              @pointerdown="onTabPointerDown"
+              @pointerup="onTabPointerUp($event, 'work')"
+              @click="onTabClick('work')"
+              class="relative z-10 min-h-[42px] rounded-2xl text-xs font-semibold transition"
               :class="mobileTab === 'work' ? 'bg-accent text-accentOnFill' : 'text-ink/80'"
             >
               {{ site.labels.workTimeline }}
             </button>
             <button
               type="button"
-              data-no-drag
-              @click="mobileTab = 'leadership'"
-              class="relative z-10 min-h-[40px] rounded-2xl text-xs font-semibold transition"
+              style="touch-action: manipulation"
+              @pointerdown="onTabPointerDown"
+              @pointerup="onTabPointerUp($event, 'leadership')"
+              @click="onTabClick('leadership')"
+              class="relative z-10 min-h-[42px] rounded-2xl text-xs font-semibold transition"
               :class="mobileTab === 'leadership' ? 'bg-accent text-accentOnFill' : 'text-ink/80'"
             >
               {{ site.labels.leadershipTimeline }}
             </button>
           </div>
+
+          <div
+            class="select-none"
+            style="touch-action: pan-y"
+            @pointerdown="onTimelinePointerDown"
+            @pointermove="onTimelinePointerMove"
+            @pointerup="onTimelinePointerUp"
+            @pointercancel="onTimelinePointerUp"
+            @click.capture="onTimelineClickCapture"
+          >
 
           <div v-if="mobileTab === 'work'" class="space-y-3">
             <div class="flex items-center justify-center gap-2">
@@ -578,6 +628,7 @@ onBeforeUnmount(() => {
                 </article>
               </Transition>
             </div>
+          </div>
           </div>
         </div>
       </div>
