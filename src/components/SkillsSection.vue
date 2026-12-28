@@ -2,6 +2,8 @@
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import site from '@/data/site.json'
 import skills from '@/data/skills.json'
+import experience from '@/data/experience.json'
+import projects from '@/data/projects.json'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import StickyStageSection from './StickyStageSection.vue'
 import PhysicsSkillsBox from './PhysicsSkillsBox.vue'
@@ -9,6 +11,10 @@ import PhysicsSkillsBox from './PhysicsSkillsBox.vue'
 const isDesktop = useMediaQuery('(min-width: 1024px)')
 const categories = computed(() => skills.categories || [])
 const activeTab = ref(0)
+const gravityMode = ref('zero')
+const selectedSkill = ref('')
+const stats = ref({ lit: 0, total: 0 })
+const arenaRef = ref(null)
 
 const sectionRef = ref(null)
 const contentRef = ref(null)
@@ -18,6 +24,45 @@ const reducedMotion = ref(false)
 let rafId = 0
 
 const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v))
+
+const matchesSkill = (textList, needle) => {
+  const q = needle.toLowerCase()
+  return textList.some((s) => String(s || '').toLowerCase().includes(q))
+}
+
+const shippedIn = computed(() => {
+  if (!selectedSkill.value) return []
+  const q = selectedSkill.value
+  const out = []
+  for (const p of projects) {
+    const bag = [p.title, p.tagline, p.frontSummary, p.solution, ...(p.techStack || [])]
+    if (matchesSkill(bag, q)) out.push(p.title)
+  }
+  for (const e of experience) {
+    const bag = [e.organization, e.role, e.summary, ...(e.skills || []), ...(e.highlights || [])]
+    if (matchesSkill(bag, q)) out.push(e.organization)
+  }
+  return [...new Set(out)].slice(0, 4)
+})
+
+const selectTab = (idx) => {
+  activeTab.value = idx
+  selectedSkill.value = ''
+}
+
+const toggleGravity = () => {
+  gravityMode.value = gravityMode.value === 'zero' ? 'low' : 'zero'
+}
+
+const firePulse = () => {
+  if (arenaRef.value && typeof arenaRef.value.pulse === 'function') {
+    arenaRef.value.pulse()
+  }
+}
+
+const onUpdateStats = (next) => {
+  stats.value = next
+}
 
 const updateMobileScroll = () => {
   rafId = 0
@@ -109,7 +154,7 @@ onBeforeUnmount(() => {
             :key="cat.title"
             type="button"
             :aria-selected="activeTab === idx"
-            @click="activeTab = idx"
+            @click="selectTab(idx)"
             class="relative z-10 min-h-[46px] rounded-[18px] px-3 py-2 text-center text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             :class="
               activeTab === idx
@@ -124,10 +169,55 @@ onBeforeUnmount(() => {
         <div class="mt-5">
           <PhysicsSkillsBox
             v-if="categories[activeTab]"
+            ref="arenaRef"
             :items="categories[activeTab].items"
             :category-key="categories[activeTab].title"
+            :gravity-mode="gravityMode"
+            :all-lit-label="site.labels.skillsAllLit"
             :active="progress > 0.01 && progress < 0.99"
+            @select-skill="selectedSkill = $event"
+            @update:stats="onUpdateStats"
           />
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-ink/10 bg-surface/90 px-4 py-3 theme-shadow-sm">
+          <div class="flex min-w-0 flex-wrap items-center gap-2">
+            <template v-if="selectedSkill">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-accentInk">
+                {{ site.labels.skillsUsedIn }} · {{ selectedSkill }}
+              </span>
+              <span
+                v-for="item in shippedIn"
+                :key="item"
+                class="rounded-full border border-accent/35 bg-accent/12 px-2.5 py-0.5 text-xs font-medium text-ink"
+              >
+                {{ item }}
+              </span>
+            </template>
+            <span v-else class="font-mono text-xs text-muted">
+              {{ site.labels.skillsIdleHint }}
+            </span>
+          </div>
+
+          <div class="flex shrink-0 items-center gap-2">
+            <span class="rounded-full border border-ink/10 bg-surface2 px-3 py-1.5 font-mono text-[11px] text-ink">
+              {{ site.labels.skillsLit }} {{ stats.lit }}/{{ stats.total }}
+            </span>
+            <button
+              type="button"
+              @click="firePulse"
+              class="min-h-[34px] rounded-full bg-accent px-3.5 text-xs font-semibold text-accentOnFill transition hover:brightness-110"
+            >
+              {{ site.labels.skillsPulse }}
+            </button>
+            <button
+              type="button"
+              @click="toggleGravity"
+              class="min-h-[34px] rounded-full border border-accent/35 bg-surface2 px-3.5 text-xs font-semibold text-ink transition hover:border-accent"
+            >
+              {{ gravityMode === 'zero' ? site.labels.skillsZeroG : site.labels.skillsDrop }}
+            </button>
+          </div>
         </div>
       </div>
     </template>
@@ -156,7 +246,7 @@ onBeforeUnmount(() => {
           :key="cat.title"
           type="button"
           :aria-selected="activeTab === idx"
-          @click="activeTab = idx"
+          @click="selectTab(idx)"
           class="relative z-10 min-h-[46px] rounded-[18px] px-2.5 py-2 text-center text-xs font-semibold leading-tight transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           :class="
             activeTab === idx
@@ -171,10 +261,57 @@ onBeforeUnmount(() => {
       <div class="mt-4">
         <PhysicsSkillsBox
           v-if="categories[activeTab]"
+          ref="arenaRef"
           :items="categories[activeTab].items"
           :category-key="categories[activeTab].title"
+          :gravity-mode="gravityMode"
+          :all-lit-label="site.labels.skillsAllLit"
           :active="enterProgress > 0.2 && exitProgress < 0.8"
+          @select-skill="selectedSkill = $event"
+          @update:stats="onUpdateStats"
         />
+      </div>
+
+      <div class="mt-3 space-y-2.5 rounded-2xl border border-ink/10 bg-surface/90 p-3.5 theme-shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="rounded-full border border-ink/10 bg-surface2 px-2.5 py-1 font-mono text-[10px] text-ink">
+            {{ site.labels.skillsLit }} {{ stats.lit }}/{{ stats.total }}
+          </span>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              @click="firePulse"
+              class="min-h-[34px] rounded-full bg-accent px-3.5 text-xs font-semibold text-accentOnFill"
+            >
+              {{ site.labels.skillsPulse }}
+            </button>
+            <button
+              type="button"
+              @click="toggleGravity"
+              class="min-h-[34px] rounded-full border border-accent/35 bg-surface2 px-3.5 text-xs font-semibold text-ink"
+            >
+              {{ gravityMode === 'zero' ? site.labels.skillsZeroG : site.labels.skillsDrop }}
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <template v-if="selectedSkill">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-accentInk">
+              {{ site.labels.skillsUsedIn }} · {{ selectedSkill }}
+            </span>
+            <span
+              v-for="item in shippedIn"
+              :key="item"
+              class="rounded-full border border-accent/35 bg-accent/12 px-2.5 py-0.5 text-[11px] font-medium text-ink"
+            >
+              {{ item }}
+            </span>
+          </template>
+          <span v-else class="font-mono text-[11px] text-muted">
+            {{ site.labels.skillsIdleHint }}
+          </span>
+        </div>
       </div>
     </div>
 

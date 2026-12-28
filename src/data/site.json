@@ -93,6 +93,13 @@
     "footerLine2": "start of a conversation!",
     "readMore": "Learn More",
     "closeModal": "Close",
+    "skillsPulse": "Pulse",
+    "skillsZeroG": "Zero-G",
+    "skillsDrop": "Gravity",
+    "skillsLit": "Lit",
+    "skillsAllLit": "ALL LIT!",
+    "skillsUsedIn": "Shipped in",
+    "skillsIdleHint": "Click or fling a skill to light it up",
     "prevProject": "Previous project",
     "nextProject": "Next project"
   }

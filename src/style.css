@@ -165,6 +165,13 @@ body {
     filter: url(#gooey-filter);
   }
 
+  .arena-blueprint {
+    background-image:
+      radial-gradient(rgb(var(--accent) / 0.16) 1px, transparent 1px),
+      radial-gradient(60% 70% at 50% 50%, rgb(var(--accent) / 0.08) 0%, transparent 72%);
+    background-size: 26px 26px, 100% 100%;
+  }
+
   .no-scrollbar {
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -386,6 +393,59 @@ body {
   animation: skill-announce 1000ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+@keyframes impact-spark {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.1);
+  }
+}
+
+.impact-spark {
+  animation: impact-spark 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes shockwave-ring {
+  0% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(0.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.shockwave-ring {
+  animation: shockwave-ring 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes arena-celebrate {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+  22% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+  75% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+}
+
+.arena-celebrate {
+  animation: arena-celebrate 1600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .confetti-piece,
   .ripple-ring,
@@ -393,7 +453,10 @@ body {
   .ink-splatter-ring,
   .ink-droplet,
   .ink-wipe-fallback,
-  .skill-announce {
+  .skill-announce,
+  .impact-spark,
+  .shockwave-ring,
+  .arena-celebrate {
     animation: none !important;
   }
 

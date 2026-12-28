@@ -282,37 +282,43 @@ onBeforeUnmount(() => {
   </StickyStageSection>
 
   <section v-else id="me" class="relative z-[1] overflow-x-clip">
-    <div class="hero-ambient pointer-events-none absolute inset-0" aria-hidden="true" />
+    <div
+      class="pointer-events-none sticky top-0 z-0 flex h-[100svh] w-full items-center justify-center overflow-hidden"
+      :style="{
+        opacity: Math.max(0, (1 - mobileExit * 1.25) * 0.38).toFixed(3),
+        visibility: mobileExit >= 0.85 ? 'hidden' : 'visible'
+      }"
+      aria-hidden="true"
+    >
+      <div class="hero-ambient pointer-events-none absolute inset-0" />
+      <div class="relative aspect-[681/1035] w-[min(82vw,370px)]">
+        <svg viewBox="0 0 681 1035" class="absolute inset-0 z-0 h-full w-full overflow-visible">
+          <polygon points="376,184 681,95 681,545 415,475" fill="rgb(var(--accent))" />
+          <polygon points="-24,285 318,515 176,725 -24,565" fill="rgb(var(--accent))" />
+          <polygon points="255,785 681,665 681,1035 185,1035" fill="rgb(var(--accent))" opacity="0.92" />
+        </svg>
+        <img
+          v-if="handsCutout"
+          :src="asset(handsCutout.src)"
+          :alt="handsCutout.alt"
+          class="relative z-10 h-full w-full object-contain grayscale contrast-[1.18] brightness-[1.04]"
+        />
+        <svg viewBox="0 0 681 1035" class="absolute inset-0 z-20 h-full w-full" style="mix-blend-mode: color" :style="cutoutMaskStyle">
+          <polygon points="376,184 681,95 681,545 415,475" fill="rgb(var(--accentBright))" />
+          <polygon points="-24,285 318,515 176,725 -24,565" fill="rgb(var(--accentBright))" />
+          <polygon points="255,785 681,665 681,1035 185,1035" fill="rgb(var(--accentBright))" />
+        </svg>
+        <svg viewBox="0 0 681 1035" class="absolute inset-0 z-20 h-full w-full opacity-45" style="mix-blend-mode: multiply" :style="cutoutMaskStyle">
+          <polygon points="376,184 681,95 681,545 415,475" fill="rgb(var(--accent))" />
+          <polygon points="-24,285 318,515 176,725 -24,565" fill="rgb(var(--accent))" />
+          <polygon points="255,785 681,665 681,1035 185,1035" fill="rgb(var(--accent))" />
+        </svg>
+        <div class="absolute inset-x-0 bottom-0 z-30 h-24" style="background: linear-gradient(180deg, transparent 0%, rgb(var(--bg)) 100%)" />
+      </div>
+    </div>
 
-    <div ref="mobileContentRef" class="relative z-10 mx-auto max-w-3xl px-4 pb-20 pt-24 sm:px-6" :style="mobileContentStyle">
-      <div class="relative flex min-h-[72svh] flex-col items-center justify-center text-center">
-        <div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-35" aria-hidden="true">
-          <div class="relative aspect-[681/1035] w-[min(78vw,340px)]">
-            <svg viewBox="0 0 681 1035" class="absolute inset-0 z-0 h-full w-full overflow-visible">
-              <polygon points="376,184 681,95 681,545 415,475" fill="rgb(var(--accent))" />
-              <polygon points="-24,285 318,515 176,725 -24,565" fill="rgb(var(--accent))" />
-              <polygon points="255,785 681,665 681,1035 185,1035" fill="rgb(var(--accent))" opacity="0.92" />
-            </svg>
-            <img
-              v-if="handsCutout"
-              :src="asset(handsCutout.src)"
-              :alt="handsCutout.alt"
-              class="relative z-10 h-full w-full object-contain grayscale contrast-[1.18] brightness-[1.04]"
-            />
-            <svg viewBox="0 0 681 1035" class="absolute inset-0 z-20 h-full w-full" style="mix-blend-mode: color" :style="cutoutMaskStyle">
-              <polygon points="376,184 681,95 681,545 415,475" fill="rgb(var(--accentBright))" />
-              <polygon points="-24,285 318,515 176,725 -24,565" fill="rgb(var(--accentBright))" />
-              <polygon points="255,785 681,665 681,1035 185,1035" fill="rgb(var(--accentBright))" />
-            </svg>
-            <svg viewBox="0 0 681 1035" class="absolute inset-0 z-20 h-full w-full opacity-45" style="mix-blend-mode: multiply" :style="cutoutMaskStyle">
-              <polygon points="376,184 681,95 681,545 415,475" fill="rgb(var(--accent))" />
-              <polygon points="-24,285 318,515 176,725 -24,565" fill="rgb(var(--accent))" />
-              <polygon points="255,785 681,665 681,1035 185,1035" fill="rgb(var(--accent))" />
-            </svg>
-            <div class="absolute inset-x-0 bottom-0 z-30 h-20" style="background: linear-gradient(180deg, transparent 0%, rgb(var(--bg)) 100%)" />
-          </div>
-        </div>
-
+    <div ref="mobileContentRef" class="relative z-10 -mt-[100svh] mx-auto max-w-3xl px-4 pb-20 pt-24 sm:px-6" :style="mobileContentStyle">
+      <div class="relative flex min-h-[76svh] flex-col items-center justify-center text-center">
         <div class="relative z-10 flex flex-col items-center">
           <p class="mb-3 font-mono text-xs uppercase tracking-[0.22em] text-accentInk">
             {{ site.sections.me.eyebrow }} · {{ profile.location }}
