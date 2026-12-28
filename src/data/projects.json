@@ -1,0 +1,116 @@
+[
+  {
+    "id": "singtech",
+    "title": "SingTech",
+    "tagline": "Multi-agent B2B telecom sales intelligence built for Singtel's SIH 2026 challenge.",
+    "period": "Nov 2026",
+    "status": "Hackathon",
+    "category": ["AI & Agents", "Hackathons"],
+    "frontSummary": "Dual-agent Hunting and Farming workflow with deterministic scoring, zero-hallucination guardrails, and a Streamlit Command Center.",
+    "problem": "Enterprise telecom sales teams struggle to synthesize account signals across new prospects and existing clients without manual digging or unreliable AI summaries.",
+    "solution": "Architected a dual-agent system pairing a Hunting agent (new prospects) and a Farming agent (existing-account expansion) over a SQLite account store. Gemini API handles reasoning under deterministic scoring and strict zero-hallucination guardrails so outputs remain grounded in database facts, surfaced through a Streamlit Command Center.",
+    "highlights": [
+      "Separate Hunting and Farming agent flows tailored to acquisition vs expansion.",
+      "Deterministic scoring paired with database-grounded generation guardrails.",
+      "Interactive Streamlit Command Center built with a six-member cross-border SG-India team."
+    ],
+    "techStack": ["Python", "Gemini API", "SQLite", "Streamlit", "Multi-Agent"],
+    "githubUrl": "https://github.com/MuditG0107/SingTech",
+    "liveUrl": ""
+  },
+  {
+    "id": "agentic-quant-pipeline",
+    "title": "Agentic Quantitative Research Pipeline",
+    "tagline": "22-subagent Google Antigravity architecture connecting WorldQuant BRAIN and Gemini Notebook via MCPs.",
+    "period": "May 2026 – Present",
+    "status": "Architecture",
+    "category": ["AI & Agents"],
+    "frontSummary": "Automates paper filtering, alpha generation, testing, memory logging, and async submission review reporting.",
+    "problem": "Quantitative alpha research involves repetitive literature triage, duplicate idea testing, and manual tracking across simulation runs.",
+    "solution": "Designed a 22-subagent orchestration pipeline in Google Antigravity linking WorldQuant BRAIN and Gemini Notebook through Model Context Protocols (MCPs). Research papers are filtered against platform docs before generating and testing alphas, with SQLite state memory eliminating duplicates and async review reports closing the learning loop.",
+    "highlights": [
+      "MCP-linked literature filtering against live platform documentation.",
+      "SQLite state memory tracking tested alphas and scores across iterations.",
+      "Asynchronous submission review reports for unsupervised learning cycles."
+    ],
+    "techStack": ["Google Antigravity", "MCP", "Gemini Notebook", "WorldQuant BRAIN", "SQLite", "Python"],
+    "githubUrl": "https://github.com/MuditG0107/agentic-quant-research-architecture",
+    "liveUrl": ""
+  },
+  {
+    "id": "university-module-orchestrator",
+    "title": "University Module Agentic Orchestrator",
+    "tagline": "Local multi-agent study and coding-lab grading workflow over an FTS5-indexed module workspace.",
+    "period": "2026 – Present",
+    "status": "In Progress",
+    "category": ["AI & Agents", "In Progress"],
+    "frontSummary": "Conversational manager agent routing lecture slides, labs, quizzes, and readings to four specialized subagents.",
+    "problem": "Course materials are scattered across slide decks, lab specs, quizzes, and readings, making structured revision and reliable practice grading slow and fragmented.",
+    "solution": "Building a local manager agent backed by a SQLite FTS5-indexed module workspace that routes requests to four specialized subagents: Master Deck Builder (Markdown/.pptx), Practice Exam Generator, Coding Lab Grader (deterministic Python/Java subprocess test sandbox plus LLM rubric feedback), and Gemini Notebook Prep Packager.",
+    "highlights": [
+      "Fast local full-text retrieval over slides, labs, quizzes, and readings via SQLite FTS5.",
+      "Deterministic Python/Java subprocess test sandbox paired with LLM rubric feedback.",
+      "Automated generation of consolidated .pptx decks, practice exams, and study prep packs."
+    ],
+    "techStack": ["Python", "Java", "SQLite FTS5", "Multi-Agent", "python-pptx", "Gemini"],
+    "githubUrl": "",
+    "liveUrl": ""
+  },
+  {
+    "id": "citadel-terminal",
+    "title": "APAC Terminal 2026 · Citadel",
+    "tagline": "Algorithmic game-theory strategies engineered for Correlation One's Terminal portal.",
+    "period": "Apr 2026",
+    "status": "Hackathon",
+    "category": ["Hackathons"],
+    "frontSummary": "Automated competitive gameplay under tight constraints, earning a $1,000 USD team category award.",
+    "problem": "Head-to-head algorithmic competitions demand strategies that adapt rapidly across evolving opponents without overfitting.",
+    "solution": "Developed, profiled, and iteratively refined automated game-theory algorithms inside Correlation One's Terminal environment during a week-long sprint hosted by Citadel and Citadel Securities.",
+    "highlights": [
+      "Secured a $1,000 USD team category award.",
+      "Rapid hypothesis testing and match telemetry iteration across the competition week.",
+      "Engineered clean, deterministic decision logic resilient to diverse opponent archetypes."
+    ],
+    "techStack": ["Python", "Algorithms", "Game Theory"],
+    "githubUrl": "",
+    "liveUrl": ""
+  },
+  {
+    "id": "project-cool",
+    "title": "Project COOL · Hack For Cities",
+    "tagline": "AI-driven energy-flexibility trading platform for commercial buildings.",
+    "period": "Feb 2026",
+    "status": "Hackathon",
+    "category": ["Hackathons", "AI & Agents"],
+    "frontSummary": "Placed Top 8 Finalist out of 32 competing teams at the SMU Hackathon.",
+    "problem": "Commercial buildings waste significant energy capacity during peak demand shifts because flexibility trading remains manual and opaque.",
+    "solution": "Conceptualized and prototyped an AI-assisted energy-flexibility trading platform that matches building demand optimization with operational incentives to reduce waste.",
+    "highlights": [
+      "Top 8 Finalist out of 32 competing teams.",
+      "Clear commercial framing linking energy efficiency to measurable cost reduction.",
+      "Delivered end-to-end product architecture and live hackathon pitch."
+    ],
+    "techStack": ["AI", "Energy Analytics", "Product Pitch"],
+    "githubUrl": "https://github.com/MuditG0107/HFC-2026-DataDoms",
+    "liveUrl": ""
+  },
+  {
+    "id": "vibe-coding-ideathon",
+    "title": "Vibe Coding Ideathon · AWS × Cognizant × SGCC",
+    "tagline": "Mental-health application prototyped in 20 minutes inside an AWS environment.",
+    "period": "Apr 2026",
+    "status": "Hackathon",
+    "category": ["Hackathons", "AI & Agents"],
+    "frontSummary": "Rapid AI-assisted prototype integrating provided foundation models under extreme time pressure.",
+    "problem": "Prove how quickly a usable, supportive mental-health experience can move from blank slate to interactive prototype.",
+    "solution": "Leveraged AI-assisted development workflows and integrated provided AI models inside an AWS environment to ship a working prototype in 20 minutes.",
+    "highlights": [
+      "End-to-end working prototype delivered within a 20-minute build window.",
+      "Direct integration of cloud-hosted AI models on AWS.",
+      "Demonstrated pragmatic AI-native rapid prototyping velocity."
+    ],
+    "techStack": ["AWS", "Generative AI", "AI-Assisted Dev"],
+    "githubUrl": "",
+    "liveUrl": ""
+  }
+]

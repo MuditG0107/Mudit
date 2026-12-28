@@ -1,0 +1,47 @@
+{
+  "name": "Mudit Gupta",
+  "firstName": "Mudit",
+  "lastName": "Gupta",
+  "role": "AI-Native Software Engineer · Singapore",
+  "taglines": [
+    "Curious Mind",
+    "Chronic Builder"
+  ],
+  "aboutShort": "Hey, I'm Mudit! A 21-year-old Software Engineering undergrad at SMU. I spend most of my time building AI-native workflows that kill tedious work and improves outputs. From enterprise bots at PSA and Manulife to multi-agent quant pipelines, I'm happiest turning messy ideas into software that actually runs!",
+  "location": "Singapore",
+  "educationShort": "BSc Software Engineering · SMU",
+  "email": "mudit0107@hotmail.com",
+  "resume": {
+    "enabled": true,
+    "href": "resume.pdf"
+  },
+  "photos": [
+    {
+      "id": "portrait",
+      "src": "images/mudit-gupta-portrait.jpg",
+      "alt": "Portrait of Mudit Gupta in a navy blazer against the Singapore skyline"
+    },
+    {
+      "id": "handsCutout",
+      "src": "images/mudit-hands-cutout.png",
+      "alt": "Mudit Gupta in denim jacket with hands in pockets"
+    }
+  ],
+  "links": [
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/mudit-gupta-3927ab378/"
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "url": "https://github.com/MuditG0107?tab=repositories"
+    },
+    {
+      "id": "tabla",
+      "label": "tabla! feature",
+      "url": "https://e-paper.sph.com.sg/share/tabla/17646/2026-11-20/G91U4ATP.1+GTAU7N9B.1"
+    }
+  ]
+}

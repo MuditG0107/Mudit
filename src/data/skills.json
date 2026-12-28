@@ -1,0 +1,83 @@
+{
+  "categories": [
+    {
+      "title": "AI Agents & Automation",
+      "items": [
+        "Antigravity",
+        "Gemini",
+        "Copilot Studio",
+        "UiPath",
+        "MCP"
+      ]
+    },
+    {
+      "title": "Software & Web",
+      "items": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "HTML/CSS",
+        "React",
+        "Node.js"
+      ]
+    },
+    {
+      "title": "Cloud, Data & Analytics",
+      "items": [
+        "AWS",
+        "SQL",
+        "SQLite",
+        "Supabase",
+        "SharePoint"
+      ]
+    },
+    {
+      "title": "Product & Delivery",
+      "items": [
+        "Power Apps",
+        "Figma",
+        "IT Project Management"
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "AWS Certified AI Practitioner",
+      "issuer": "Amazon Web Services"
+    },
+    {
+      "name": "Google Advanced Data Analytics",
+      "issuer": "Coursera"
+    },
+    {
+      "name": "Google AI Essentials",
+      "issuer": "Coursera"
+    },
+    {
+      "name": "Test Automation Engineer Training",
+      "issuer": "UiPath Academy"
+    }
+  ],
+  "education": [
+    {
+      "school": "Singapore Management University",
+      "degree": "BSc, Computer Software Engineering",
+      "period": "Aug 2025 – Apr 2029 (Expected)"
+    },
+    {
+      "school": "Singapore Polytechnic",
+      "degree": "Diploma in Information Technology",
+      "period": "Apr 2022 – Mar 2025"
+    }
+  ],
+  "ecosystem": [
+    "Singapore FinTech Festival 2025 & 2026",
+    "SGNOG 12 & 13",
+    "SMU IIE",
+    "AWS",
+    "OpenClaw Singapore",
+    "Block71",
+    "Growthlab",
+    "Singapore Computing Society"
+  ]
+}

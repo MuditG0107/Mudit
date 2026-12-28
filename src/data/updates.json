@@ -1,0 +1,76 @@
+{
+  "posts": [
+    {
+      "id": "tabla-feature",
+      "title": "Featured in SPH Media's tabla!",
+      "date": "Nov 2026",
+      "tag": "Press",
+      "embedUrl": "https://www.linkedin.com/embed/feed/update/urn:li:share:7529410539052269569?collapsed=1",
+      "postUrl": "https://lnkd.in/p/g42HDqVU",
+      "fallbackExcerpt": "Selected out of 60 participants for an interview with SPH Media's tabla! on cross-cultural teamwork and stepping into pitch leadership at the Singapore-India Hackathon 2026. Spotlighted by SMU IIE."
+    },
+    {
+      "id": "sih-2026",
+      "title": "My Singapore-India Hackathon 2026 Journey",
+      "date": "Nov 2026",
+      "tag": "Hackathon",
+      "embedUrl": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7528833871916875776?collapsed=1",
+      "postUrl": "https://lnkd.in/p/gV3KXrF6",
+      "fallbackExcerpt": "Collaborated in a six-member Singapore-India team on Singtel's Emerging Technologies track to build SingTech, serving as the bilingual English-Hindi bridge and opening the final pitch with a skit."
+    },
+    {
+      "id": "co-founder-event-1",
+      "title": "𝗦𝗘𝗖 𝗖𝗼-𝗙𝗼𝘂𝗻𝗱𝗲𝗿 𝗠𝗮𝘁𝗰𝗵𝗶𝗻𝗴 𝗘𝘃𝗲𝗻𝘁",
+      "date": "May 2026",
+      "tag": "Founder",
+      "embedUrl": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7517175770369163265?collapsed=1",
+      "postUrl": "https://lnkd.in/p/g_8VP5sf",
+      "fallbackExcerpt": "Connected aspiring founder like me and people who have built real products."
+    },
+    {
+      "id": "fintech-networking-night",
+      "title": "SMU FinTech Networking Night 2026",
+      "date": "Sep 2026",
+      "tag": "Leadership",
+      "embedUrl": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7501260460969644032?collapsed=1",
+      "postUrl": "https://lnkd.in/p/gDsrUiCy",
+      "fallbackExcerpt": "Co-led operations, logistics, and corporate relations for ~500 students from 17+ IHLs alongside Platinum sponsors and speakers from MAS, Stripe, GXS Bank, Citi, and HashKey OTC."
+    },
+    {
+      "id": "manulife-intern",
+      "title": "Wrapped up my 10 Weeks at Manulife",
+      "date": "July 2026",
+      "tag": "Intern",
+      "embedUrl": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7481370540104966144?collapsed=1",
+      "postUrl": "https://lnkd.in/p/gzRmhcv3",
+      "fallbackExcerpt": "Placed in the Top 20% globally in Stage 1 of the WorldQuant International Quant Challenge 2026 and advanced to Stage 2 while building quantitative alpha models on BRAIN."
+    },
+    {
+      "id": "worldquant-iqc",
+      "title": "Top 20% Globally · WorldQuant IQC 2026",
+      "date": "2026",
+      "tag": "Quant",
+      "embedUrl": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7473408109986607106?collapsed=1",
+      "postUrl": "https://lnkd.in/p/g7EnasXu",
+      "fallbackExcerpt": "Placed in the Top 20% globally in Stage 1 of the WorldQuant International Quant Challenge 2026 and advanced to Stage 2 while building quantitative alpha models on BRAIN."
+    },
+    {
+      "id": "citadel-terminal",
+      "title": "$1,000 Award · Citadel APAC Terminal 2026",
+      "date": "Apr 2026",
+      "tag": "Competition",
+      "embedUrl": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7451948778569359361?collapsed=1",
+      "postUrl": "https://lnkd.in/p/gNDKf4hq",
+      "fallbackExcerpt": "Engineered automated game-theory strategies in Correlation One's Terminal portal during a week-long Citadel & Citadel Securities challenge, taking home a $1,000 USD team category prize."
+    }
+  ],
+  "press": {
+    "publication": "tabla! · SPH Media",
+    "date": "20 Nov 2026",
+    "headline": "Cross-border teamwork at the Singapore-India Hackathon 2026",
+    "quote": "They are brilliant, they are hungry, and I respect the hustle. I want to steal that, not just for the hackathon, but for life too.",
+    "secondaryQuote": "It's not that I don't understand the tech. I had to step back to do this other thing that's also needed, which I know I can do better in. That's the beauty of collaboration.",
+    "attribution": "Mudit Gupta, interviewed by tabla!",
+    "url": "https://e-paper.sph.com.sg/share/tabla/17646/2026-11-20/G91U4ATP.1+GTAU7N9B.1"
+  }
+}

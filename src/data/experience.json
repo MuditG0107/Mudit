@@ -1,0 +1,110 @@
+[
+  {
+    "id": "worldquant-brain",
+    "role": "BRAIN Research Consultant",
+    "organization": "WorldQuant",
+    "period": "May 2026 – Present",
+    "location": "Singapore",
+    "type": "work",
+    "summary": "Models, backtests, and submits quantitative finance alphas while engineering an automated multi-agent research workflow.",
+    "highlights": [
+      "Built a 22-subagent Google Antigravity workflow connecting WorldQuant BRAIN and Gemini Notebook via MCPs to filter research papers against platform documentation.",
+      "Persisted alphas and scores in SQLite to prevent duplicates and inform subsequent iteration loops.",
+      "Generated asynchronous submission review reports to analyze performance without supervising every run.",
+      "Placed Top 20% globally in Stage 1 of WorldQuant IQC 2026, advancing to Stage 2."
+    ],
+    "skills": ["Google Antigravity", "MCP", "SQLite", "Gemini Notebook", "Quantitative Research"],
+    "url": "https://github.com/MuditG0107/agentic-quant-research-architecture"
+  },
+  {
+    "id": "manulife-cpmo",
+    "role": "CPMO IT Delivery Intern",
+    "organization": "Manulife Singapore",
+    "period": "May 2026 – Jul 2026",
+    "location": "Singapore",
+    "type": "work",
+    "summary": "Delivered custom AI agents, reporting automation, and internal project delivery tools inside a regulated financial institution.",
+    "highlights": [
+      "Engineered custom AI agents in Microsoft Copilot Studio to retrieve real-time project delivery data for the CPMO team.",
+      "Automated recurring reporting workflows integrating Power Automate, Power Apps, and SharePoint.",
+      "Built internal delivery dashboards and tools with GitHub Copilot, translating non-technical stakeholder pain points into working prototypes."
+    ],
+    "skills": ["Copilot Studio", "Power Automate", "Power Apps", "SharePoint", "GitHub Copilot"],
+    "url": ""
+  },
+  {
+    "id": "psa-rpa",
+    "role": "RPA Developer & Office Information Assistant",
+    "organization": "PSA International",
+    "period": "Mar 2024 – Mar 2025",
+    "location": "Singapore",
+    "type": "work",
+    "summary": "Engineered production Robotic Process Automation workflows and operational analytics solutions across 13 months.",
+    "highlights": [
+      "Designed and deployed in-house RPA pipelines using UiPath and Power Automate to eliminate repetitive manual operations and run scheduled off-hours data extraction.",
+      "Built data transformation workflows and interactive business applications across Excel, Power BI, and Power Apps.",
+      "Developed disciplined habits around reliability, edge-case handling, and measurable operational time savings."
+    ],
+    "skills": ["UiPath", "Power Automate", "Power Apps", "Power BI", "Excel"],
+    "url": ""
+  },
+  {
+    "id": "smu-fintech-vp",
+    "role": "Vice President",
+    "organization": "SMU FinTech Club",
+    "period": "Current",
+    "location": "Singapore",
+    "type": "leadership",
+    "summary": "Progressed within eight months from Subcommittee Developer to Honorary Finance Secretary to Vice President, co-leading one of SMU's flagship industry-facing student organizations.",
+    "highlights": [
+      "Co-leads strategic roadmap and daily Executive Committee operations, stepping in as acting President when required.",
+      "Co-led logistics, operations, and corporate relations for SMU FinTech Networking Night 2026 (~500 students from 17+ IHLs) with Platinum sponsors Coinhako, PhillipCapital, Longbridge Singapore, and Investbanq alongside MAS, Stripe, GXS Bank, Citi, and HashKey OTC.",
+      "As Honorary Finance Secretary, managed club budgets, funding allocations, expense tracking, and external sponsor negotiations."
+    ],
+    "skills": ["Operations", "Corporate Relations", "Sponsorships", "Budget Stewardship"],
+    "url": ""
+  },
+  {
+    "id": "smu-ta",
+    "role": "Teaching Assistant (UG & PG)",
+    "organization": "Singapore Management University (SCIS)",
+    "period": "",
+    "location": "Singapore",
+    "type": "leadership",
+    "summary": "Selected in first year to support both undergraduate programming and graduate-level digital governance modules.",
+    "highlights": [
+      "Undergraduate Teaching Assistant for Computational Thinking and Programming (COR-IS 1704) across two consecutive terms.",
+      "Postgraduate Teaching Assistant for Digital Governance & Risk Management (IS623).",
+      "Facilitates in-class duties, student consultations, technical feedback, and module administration."
+    ],
+    "skills": ["Python", "Computational Thinking", "Digital Governance", "Mentoring"],
+    "url": ""
+  },
+  {
+    "id": "smu-qcs",
+    "role": "Co-Founder",
+    "organization": "SMU Quantum Computing Society",
+    "period": "",
+    "location": "Singapore",
+    "type": "leadership",
+    "summary": "Helped launch SMU's dedicated quantum computing community connecting curious builders with emerging real-world applications.",
+    "highlights": [
+      "Personally recruited approximately 70% of the founding Executive Committee through grassroots promotion and one-on-one outreach.",
+      "Transitioned day-to-day administrative leadership smoothly once the founding team was established, consolidating focus on the SMU FinTech Vice Presidency, enterprise delivery, and hands-on engineering."
+    ],
+    "skills": ["Community Building", "Recruiting", "Strategy"],
+    "url": ""
+  },
+  {
+    "id": "voices-smu",
+    "role": "Advocate",
+    "organization": "Voices@SMU",
+    "period": "",
+    "location": "Singapore",
+    "type": "leadership",
+    "summary": "Student advocate leading campus conversations and outreach around harassment, bullying, and discrimination.",
+    "highlights": [],
+    "skills": ["Communication", "Advocacy"],
+    "url": ""
+  }
+]

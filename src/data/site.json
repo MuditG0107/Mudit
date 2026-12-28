@@ -1,0 +1,99 @@
+{
+  "meta": {
+    "title": "Mudit Gupta — AI-Native Software Engineer, Builder & Community Operator",
+    "description": "SMU Software Engineering undergraduate shipping agentic AI workflows, enterprise automation, and high-scale student communities from Singapore.",
+    "keywords": "Mudit Gupta, Software Engineer, AI Agents, Automation, SMU FinTech, Singapore, MCP, WorldQuant, Portfolio",
+    "url": "",
+    "ogImage": "images/mudit-gupta-portrait.jpg",
+    "themeColor": "#0A0808"
+  },
+  "nav": [
+    { "id": "me", "label": "Me", "icon": "user" },
+    { "id": "experience", "label": "Experience", "icon": "briefcase" },
+    { "id": "projects", "label": "Projects", "icon": "grid" },
+    { "id": "updates", "label": "Happening", "icon": "pulse" },
+    { "id": "skills", "label": "Skills", "icon": "layers" },
+    { "id": "ventures", "label": "Ventures", "icon": "rocket" },
+    { "id": "contact", "label": "Contact", "icon": "mail" }
+  ],
+  "sections": {
+    "me": {
+      "visible": true,
+      "eyebrow": "01 — Me",
+      "aboutHeading": "About me",
+      "scrollHint": "Scroll to explore"
+    },
+    "experience": {
+      "visible": true,
+      "eyebrow": "02 — Journey",
+      "title": "Experiences"
+    },
+    "projects": {
+      "visible": true,
+      "eyebrow": "03 — Builds",
+      "title": "My Projects"
+    },
+    "updates": {
+      "visible": true,
+      "eyebrow": "04 — Signal",
+      "title": "What's been Happening"
+    },
+    "skills": {
+      "visible": true,
+      "eyebrow": "05 — Toolkit",
+      "title": "Skills"
+    },
+    "ventures": {
+      "visible": true,
+      "eyebrow": "06 — Ventures",
+      "title": "Ventures & brands"
+    },
+    "contact": {
+      "visible": true,
+      "titleLine1": "Good Coffee",
+      "titleLine2": "Better Conversations!",
+      "body": "Always happy to meet curious people and swap ideas",
+      "ecosystemHeading": "Ecosystem Presence"
+    }
+  },
+  "projectFilters": ["All", "AI & Agents", "Hackathons", "In Progress"],
+  "carousel": {
+    "autoRotate": true,
+    "degreesPerSecond": 16
+  },
+  "labels": {
+    "openOnLinkedIn": "Open on LinkedIn",
+    "readOnLinkedIn": "Read on LinkedIn",
+    "clickToFlip": "Click to flip",
+    "flipBack": "Flip back",
+    "problem": "Problem",
+    "solution": "Solution / Architecture",
+    "highlights": "Highlights",
+    "githubRepo": "GitHub Repo",
+    "liveDemo": "Live Demo",
+    "readFeature": "Read the feature",
+    "copyEmail": "Copy email",
+    "copied": "Copied!",
+    "downloadResume": "Download résumé",
+    "resumeDownloaded": "Downloaded!",
+    "mediaMenu": "Social & media",
+    "navLabel": "Section navigation",
+    "actionsLabel": "Quick actions",
+    "workTimeline": "Work Experience",
+    "leadershipTimeline": "Leadership",
+    "certifications": "Certifications",
+    "education": "Education",
+    "backToTop": "Back to top",
+    "visit": "Visit",
+    "themeLight": "Switch to light mode",
+    "themeDark": "Switch to dark mode",
+    "bringToFront": "Bring post to front",
+    "copyrightPrefix": "© 2026",
+    "footerLine1": "End of the page,",
+    "footerLine2": "start of a conversation!",
+    "readMore": "Learn More",
+    "closeModal": "Close",
+    "prevProject": "Previous project",
+    "nextProject": "Next project"
+  }
+}
