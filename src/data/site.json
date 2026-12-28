@@ -50,9 +50,9 @@
     },
     "contact": {
       "visible": true,
-      "titleLine1": "Good Coffee",
+      "titleLine1": "Good Coffee,",
       "titleLine2": "Better Conversations!",
-      "body": "Always happy to meet curious people and swap ideas",
+      "body": "Always happy to meet curious people and swap ideas!",
       "ecosystemHeading": "Ecosystem Presence"
     }
   },
@@ -97,7 +97,7 @@
     "skillsZeroG": "Zero-G",
     "skillsDrop": "Gravity",
     "skillsLit": "Lit",
-    "skillsAllLit": "ALL LIT!",
+    "skillsAllLit": "It's Lit!",
     "skillsUsedIn": "Shipped in",
     "skillsIdleHint": "Click or fling a skill to light it up",
     "prevProject": "Previous project",

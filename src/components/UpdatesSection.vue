@@ -3,6 +3,7 @@ import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import site from '@/data/site.json'
 import profile from '@/data/profile.json'
 import updates from '@/data/updates.json'
+import SectionTitle from './SectionTitle.vue'
 import LinkedInCylinderCarousel from './LinkedInCylinderCarousel.vue'
 import PressSpotlight from './PressSpotlight.vue'
 
@@ -30,7 +31,7 @@ const updateScroll = () => {
   if (reducedMotion.value || !sectionRef.value || !contentRef.value) return
   const sectionRect = sectionRef.value.getBoundingClientRect()
   const contentRect = contentRef.value.getBoundingClientRect()
-  const vh = window.innerHeight || 1
+  const vh = document.documentElement.clientHeight || window.innerHeight || 1
   enterProgress.value = clamp(1 - sectionRect.top / (vh * 0.72), 0, 1)
   exitProgress.value = clamp((vh * 0.72 - contentRect.bottom) / (vh * 0.72), 0, 1)
 }
@@ -55,14 +56,12 @@ const contentStyle = computed(() => {
   const tx = -eased * 16 - ex * 20
   const ty = eased * 18
   const scale = (1 - eased * 0.06) * (1 - ex * 0.12)
-  const blur = ex > 0.008 ? ex * 5.5 : 0
   return {
     transform: `translate3d(${tx.toFixed(2)}vw, ${ty.toFixed(2)}vh, 0) scale(${scale.toFixed(4)})`,
     transformOrigin: 'left center',
     opacity: computedOpacity.value.toFixed(3),
-    filter: blur > 0 ? `blur(${blur.toFixed(2)}px)` : 'none',
     visibility: computedOpacity.value <= 0.005 ? 'hidden' : 'visible',
-    pointerEvents: ex > 0.45 || enterProgress.value < 0.42 ? 'none' : 'auto'
+    pointerEvents: ex > 0.45 || enterProgress.value < 0.52 ? 'none' : 'auto'
   }
 })
 
@@ -102,21 +101,20 @@ onBeforeUnmount(() => {
   <section
     id="updates"
     ref="sectionRef"
-    class="relative overflow-x-clip"
+    class="pointer-events-none relative overflow-x-clip"
     :style="sectionStyle"
   >
     <div
       ref="contentRef"
-      class="mx-auto max-w-6xl px-4 pb-20 pt-28 sm:px-6 lg:pb-24 lg:pt-32"
+      class="pointer-events-auto mx-auto max-w-6xl px-4 pb-10 pt-24 sm:px-6 lg:pb-14 lg:pt-32"
       :style="contentStyle"
     >
       <div class="mb-8">
-        <p class="font-mono text-xs uppercase tracking-[0.2em] text-accentInk">
-          {{ site.sections.updates.eyebrow }}
-        </p>
-        <h2 class="mt-0.5 font-display text-4xl font-extrabold uppercase tracking-tight text-ink sm:text-5xl">
-          {{ site.sections.updates.title }}
-        </h2>
+        <SectionTitle
+          :eyebrow="site.sections.updates.eyebrow"
+          :title="site.sections.updates.title"
+          :fill-progress="enterProgress"
+        />
       </div>
 
       <LinkedInCylinderCarousel
@@ -138,11 +136,12 @@ onBeforeUnmount(() => {
 
     <div
       v-if="!reducedMotion"
-      class="pointer-events-none h-[100svh] w-full"
+      class="pointer-events-none h-[86svh] w-full"
       aria-hidden="true"
     />
 
     <div
+      v-if="!reducedMotion"
       class="pointer-events-none fixed inset-y-0 left-0 z-[20] w-[48%]"
       aria-hidden="true"
       :style="shimmerStyle"
@@ -153,12 +152,13 @@ onBeforeUnmount(() => {
           background: linear-gradient(
             90deg,
             transparent 0%,
-            rgb(var(--accent) / 0.16) 24%,
-            rgb(var(--accentBright) / 0.46) 50%,
-            rgb(var(--accent) / 0.22) 76%,
+            rgb(var(--accent) / 0.10) 18%,
+            rgb(var(--accentBright) / 0.34) 44%,
+            rgb(var(--accentBright) / 0.42) 50%,
+            rgb(var(--accentBright) / 0.34) 56%,
+            rgb(var(--accent) / 0.10) 82%,
             transparent 100%
           );
-          filter: blur(18px);
         "
       />
     </div>

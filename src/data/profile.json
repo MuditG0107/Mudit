@@ -12,8 +12,8 @@
   "educationShort": "BSc Software Engineering · SMU",
   "email": "mudit0107@hotmail.com",
   "resume": {
-    "enabled": true,
-    "href": "resume.pdf"
+    "enabled": false,
+    "href": ""
   },
   "photos": [
     {

@@ -67,13 +67,11 @@ const stageStyle = computed(() => {
   const ty = ent.y
   const sx = (1 - ex * 0.14) * ent.scale
   const sy = (1 - ex * 0.04) * ent.scale
-  const blur = ex > 0.008 ? ex * 5.5 : 0
 
   return {
     transform: `translate3d(${tx.toFixed(3)}vw, ${ty.toFixed(3)}vh, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`,
     transformOrigin: d > 0 ? 'right center' : 'left center',
     opacity: computedOpacity.value.toFixed(4),
-    filter: blur > 0 ? `blur(${blur.toFixed(2)}px)` : 'none',
     willChange: ex > 0 || enter.value < 1 ? 'transform, opacity' : 'auto'
   }
 })
@@ -170,12 +168,13 @@ onBeforeUnmount(() => {
             background: linear-gradient(
               90deg,
               transparent 0%,
-              rgb(var(--accent) / 0.16) 24%,
-              rgb(var(--accentBright) / 0.46) 50%,
-              rgb(var(--accent) / 0.22) 76%,
+              rgb(var(--accent) / 0.10) 18%,
+              rgb(var(--accentBright) / 0.34) 44%,
+              rgb(var(--accentBright) / 0.42) 50%,
+              rgb(var(--accentBright) / 0.34) 56%,
+              rgb(var(--accent) / 0.10) 82%,
               transparent 100%
             );
-            filter: blur(18px);
           "
         />
       </div>

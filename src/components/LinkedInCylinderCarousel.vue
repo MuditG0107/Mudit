@@ -23,11 +23,13 @@ const isDragging = ref(false)
 const isHovered = ref(false)
 const isFocused = ref(false)
 const isDocHidden = ref(false)
+const isInView = ref(true)
 const reducedMotion = ref(false)
 const driftEnabled = ref(false)
 const mountedIframes = ref(new Set())
 
 let resizeObserver = null
+let intersectionObserver = null
 let rafId = 0
 let lastTime = 0
 let activePointerId = null
@@ -95,6 +97,7 @@ const canDrift = computed(
     !isFocused.value &&
     !isDragging.value &&
     !isDocHidden.value &&
+    isInView.value &&
     n.value > 1
 )
 
@@ -266,12 +269,25 @@ onMounted(() => {
     }
   }
 
+  if (rootRef.value && typeof IntersectionObserver !== 'undefined') {
+    intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          isInView.value = entry.isIntersecting
+        }
+      },
+      { threshold: 0.01 }
+    )
+    intersectionObserver.observe(rootRef.value)
+  }
+
   if (canDrift.value) startLoop()
 })
 
 onBeforeUnmount(() => {
   if (rafId) cancelAnimationFrame(rafId)
   if (resizeObserver) resizeObserver.disconnect()
+  if (intersectionObserver) intersectionObserver.disconnect()
   document.removeEventListener('visibilitychange', onVisibilityChange)
 })
 </script>

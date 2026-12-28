@@ -6,7 +6,7 @@ const props = defineProps({
   categoryKey: { type: String, required: true },
   active: { type: Boolean, default: true },
   gravityMode: { type: String, default: 'zero' },
-  allLitLabel: { type: String, default: 'ALL LIT!' }
+  allLitLabel: { type: String, default: "It's Lit!" }
 })
 
 const emit = defineEmits(['select-skill', 'update:stats'])
@@ -23,9 +23,14 @@ const bumpers = ref([
 ])
 const allLitBanner = ref(false)
 const celebratePieces = ref([])
+const borderRippleKey = ref(0)
+const showBorderRipples = ref(false)
 
 let rafId = 0
 let lastTime = 0
+let isInView = true
+let isReduced = false
+let intersectionObserver = null
 let dragBody = null
 let dragPointerId = null
 let dragOffsetX = 0
@@ -85,6 +90,11 @@ const toggleLit = (body, now, cx, cy, force = false) => {
 const triggerAllLit = () => {
   hasCelebrated = true
   allLitBanner.value = true
+  borderRippleKey.value++
+  showBorderRipples.value = true
+  scheduleTimer(() => {
+    showBorderRipples.value = false
+  }, 1150)
   const list = []
   const baseId = Date.now()
   for (let i = 0; i < 16; i++) {
@@ -462,17 +472,41 @@ watch(
   }
 )
 
+const startPhysics = () => {
+  if (isReduced || !isInView || rafId) return
+  lastTime = 0
+  rafId = requestAnimationFrame(stepPhysics)
+}
+
+const stopPhysics = () => {
+  if (!rafId) return
+  cancelAnimationFrame(rafId)
+  rafId = 0
+}
+
 onMounted(() => {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   initBodies()
-  if (!reduced) {
-    lastTime = 0
-    rafId = requestAnimationFrame(stepPhysics)
+  if (boxRef.value && typeof IntersectionObserver !== 'undefined') {
+    intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          isInView = entry.isIntersecting
+          if (isInView) startPhysics()
+          else stopPhysics()
+        }
+      },
+      { threshold: 0.01 }
+    )
+    intersectionObserver.observe(boxRef.value)
+  } else {
+    startPhysics()
   }
 })
 
 onBeforeUnmount(() => {
-  if (rafId) cancelAnimationFrame(rafId)
+  stopPhysics()
+  if (intersectionObserver) intersectionObserver.disconnect()
   for (const t of timers) clearTimeout(t)
   timers.clear()
 })
@@ -481,9 +515,28 @@ defineExpose({ pulse: () => pulseFrom(), reset: initBodies })
 </script>
 
 <template>
-  <div
-    ref="boxRef"
-    class="arena-blueprint relative h-[270px] w-full select-none overflow-hidden rounded-[28px] border border-accent/25 bg-surface theme-shadow sm:h-[340px]"
+  <div class="relative w-full">
+    <template v-if="showBorderRipples">
+      <span
+        :key="`${borderRippleKey}-1`"
+        aria-hidden="true"
+        class="skills-border-ripple pointer-events-none absolute inset-0 rounded-[28px] border-2 border-accent"
+      />
+      <span
+        :key="`${borderRippleKey}-2`"
+        aria-hidden="true"
+        class="skills-border-ripple-2 pointer-events-none absolute inset-0 rounded-[28px] border-2 border-accentBright"
+      />
+      <span
+        :key="`${borderRippleKey}-3`"
+        aria-hidden="true"
+        class="skills-border-ripple-3 pointer-events-none absolute inset-0 rounded-[28px] border-2 border-accent/80"
+      />
+    </template>
+
+    <div
+      ref="boxRef"
+      class="arena-blueprint relative h-[230px] w-full select-none overflow-hidden rounded-[28px] border border-accent/25 bg-surface theme-shadow sm:h-[340px]"
     style="touch-action: pan-y"
     @dblclick="onBoxDoubleClick"
     @pointermove="onPointerMove"
@@ -591,5 +644,6 @@ defineExpose({ pulse: () => pulseFrom(), reset: initBodies })
     >
       {{ body.label }}
     </button>
+    </div>
   </div>
 </template>

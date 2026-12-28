@@ -98,13 +98,13 @@ onBeforeUnmount(() => {
 
 <template>
   <aside
-    class="pointer-events-none fixed right-0 top-1/2 z-0 -translate-y-1/2 opacity-55"
+    class="pointer-events-none fixed right-0 top-1/2 z-0 origin-right -translate-y-1/2 scale-75 opacity-40 md:scale-100 md:opacity-55"
     aria-hidden="true"
   >
     <div class="relative h-[210px] w-[112px]">
       <span
         v-if="activeTick"
-        class="absolute right-[104px] whitespace-nowrap rounded-lg border border-accent/30 bg-surface/85 px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-accentInk backdrop-blur transition-all duration-300"
+        class="hidden sm:inline-block absolute right-[104px] whitespace-nowrap rounded-lg border border-accent/30 bg-surface/85 px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-accentInk backdrop-blur transition-all duration-300"
         :class="pulse ? 'scale-105 opacity-100' : 'opacity-90'"
         :style="{ top: `${Math.round(activeTick.ly - 10)}px` }"
       >

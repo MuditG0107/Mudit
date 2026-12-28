@@ -14,15 +14,26 @@ const updateAll = () => {
     const el = entry.getEl()
     if (!el) continue
     const rect = el.getBoundingClientRect()
+    const stickyChild = el.firstElementChild
+    const stableVh =
+      (stickyChild && stickyChild.offsetHeight) ||
+      document.documentElement.clientHeight ||
+      vh
     const top = rect.top + scrollY
     const height = rect.height
-    const scrollable = Math.max(1, height - vh)
+    const scrollable = Math.max(1, height - stableVh)
     const rawProgress = clamp((scrollY - top) / scrollable, 0, 1)
-    const enter = clamp(1 - rect.top / (vh * 0.72), 0, 1)
+    const enter = clamp(1 - rect.top / (stableVh * 0.72), 0, 1)
+    const roundedP = Math.round(rawProgress * 10000) / 10000
+    const roundedE = Math.round(enter * 10000) / 10000
+
+    if (entry.lastP === roundedP && entry.lastE === roundedE) continue
+    entry.lastP = roundedP
+    entry.lastE = roundedE
 
     entry.onUpdate({
-      progress: rawProgress,
-      enter,
+      progress: roundedP,
+      enter: roundedE,
       rect
     })
   }
@@ -51,7 +62,7 @@ const detachIfEmpty = () => {
 }
 
 export const registerScrollStage = (getEl, onUpdate) => {
-  const entry = { getEl, onUpdate }
+  const entry = { getEl, onUpdate, lastP: -1, lastE: -1 }
   stages.add(entry)
   attach()
   schedule()
@@ -62,6 +73,15 @@ export const registerScrollStage = (getEl, onUpdate) => {
 }
 
 export const triggerScrollStageUpdate = () => schedule()
+
+export const scrollByInstant = (deltaY) => {
+  if (typeof window === 'undefined' || !deltaY) return
+  const prev = document.documentElement.style.scrollBehavior
+  document.documentElement.style.scrollBehavior = 'auto'
+  window.scrollBy(0, deltaY)
+  document.documentElement.style.scrollBehavior = prev
+  schedule()
+}
 
 export const scrollToStageProgress = (el, targetProgress, smooth = true) => {
   if (!el || typeof window === 'undefined') return

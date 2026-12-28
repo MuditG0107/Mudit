@@ -77,13 +77,22 @@ const updateMobileExit = () => {
     return
   }
   const rect = mobileContentRef.value.getBoundingClientRect()
-  const vh = window.innerHeight || 1
+  const vh = document.documentElement.clientHeight || window.innerHeight || 1
   mobileExit.value = clamp((vh * 0.72 - rect.bottom) / (vh * 0.72), 0, 1)
 }
 
 const onScroll = () => {
   if (!rafId) rafId = requestAnimationFrame(updateMobileExit)
 }
+
+const mobilePortraitStyle = computed(() => {
+  if (reducedMotion.value) return { opacity: '0.36', visibility: 'visible' }
+  const op = Math.max(0, (1 - mobileExit.value * 1.25) * 0.36)
+  return {
+    opacity: op.toFixed(3),
+    visibility: mobileExit.value >= 0.85 ? 'hidden' : 'visible'
+  }
+})
 
 const mobileContentStyle = computed(() => {
   if (reducedMotion.value || mobileExit.value <= 0.002) return {}
@@ -92,7 +101,6 @@ const mobileContentStyle = computed(() => {
     transform: `translate3d(${(ex * 20).toFixed(2)}vw, 0, 0) scale(${(1 - ex * 0.1).toFixed(4)})`,
     transformOrigin: 'right center',
     opacity: Math.max(0, 1 - ex * 1.25).toFixed(3),
-    filter: ex > 0.008 ? `blur(${(ex * 5).toFixed(2)}px)` : 'none',
     visibility: ex >= 0.85 ? 'hidden' : 'visible'
   }
 })
@@ -283,11 +291,8 @@ onBeforeUnmount(() => {
 
   <section v-else id="me" class="relative z-[1] overflow-x-clip">
     <div
-      class="pointer-events-none sticky top-0 z-0 flex h-[100svh] w-full items-center justify-center overflow-hidden"
-      :style="{
-        opacity: Math.max(0, (1 - mobileExit * 1.25) * 0.38).toFixed(3),
-        visibility: mobileExit >= 0.85 ? 'hidden' : 'visible'
-      }"
+      class="pointer-events-none fixed inset-0 z-0 flex items-center justify-center overflow-hidden"
+      :style="mobilePortraitStyle"
       aria-hidden="true"
     >
       <div class="hero-ambient pointer-events-none absolute inset-0" />
@@ -317,8 +322,8 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <div ref="mobileContentRef" class="relative z-10 -mt-[100svh] mx-auto max-w-3xl px-4 pb-20 pt-24 sm:px-6" :style="mobileContentStyle">
-      <div class="relative flex min-h-[76svh] flex-col items-center justify-center text-center">
+    <div ref="mobileContentRef" class="relative z-10 mx-auto max-w-3xl px-4 pb-16 pt-24 sm:px-6" :style="mobileContentStyle">
+      <div class="relative flex min-h-[78svh] flex-col items-center justify-center text-center">
         <div class="relative z-10 flex flex-col items-center">
           <p class="mb-3 font-mono text-xs uppercase tracking-[0.22em] text-accentInk">
             {{ site.sections.me.eyebrow }} · {{ profile.location }}
@@ -348,7 +353,7 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <div class="mt-8 space-y-6">
+      <div class="mt-10 space-y-6">
         <div class="text-center">
           <p class="mb-2 font-mono text-xs uppercase tracking-[0.22em] text-accentInk">
             {{ site.sections.me.aboutHeading }}
@@ -398,6 +403,7 @@ onBeforeUnmount(() => {
     <div v-if="!reducedMotion" class="pointer-events-none h-[100svh] w-full" aria-hidden="true" />
 
     <div
+      v-if="!reducedMotion"
       class="pointer-events-none fixed inset-y-0 left-0 z-[20] w-[48%]"
       aria-hidden="true"
       :style="mobileShimmerStyle"
@@ -408,12 +414,13 @@ onBeforeUnmount(() => {
           background: linear-gradient(
             90deg,
             transparent 0%,
-            rgb(var(--accent) / 0.16) 24%,
-            rgb(var(--accentBright) / 0.46) 50%,
-            rgb(var(--accent) / 0.22) 76%,
+            rgb(var(--accent) / 0.10) 18%,
+            rgb(var(--accentBright) / 0.34) 44%,
+            rgb(var(--accentBright) / 0.42) 50%,
+            rgb(var(--accentBright) / 0.34) 56%,
+            rgb(var(--accent) / 0.10) 82%,
             transparent 100%
           );
-          filter: blur(18px);
         "
       />
     </div>

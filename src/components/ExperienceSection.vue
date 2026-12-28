@@ -2,9 +2,13 @@
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import site from '@/data/site.json'
 import experience from '@/data/experience.json'
+import { useMediaQuery } from '@/composables/useMediaQuery'
+import { scrollByInstant } from '@/composables/useScrollStage'
 import StickyStageSection from './StickyStageSection.vue'
+import SectionTitle from './SectionTitle.vue'
 import Icon from './Icon.vue'
 
+const isDesktop = useMediaQuery('(min-width: 1024px)')
 const workItems = computed(() => experience.filter((e) => e.type === 'work'))
 const leadershipItems = computed(() => experience.filter((e) => e.type === 'leadership'))
 
@@ -12,7 +16,17 @@ const mobileTab = ref('work')
 const manualWorkIdx = ref(null)
 const manualLeadIdx = ref(null)
 const expandedItem = ref(null)
+const isTimelineDragging = ref(false)
 let lastCp = -1
+let tlPointerDown = false
+let tlPointerId = null
+let tlStartX = 0
+let tlStartY = 0
+let tlLastX = 0
+let tlDragDist = 0
+let tlGestureLocked = null
+let tlSuppressClick = false
+let tlSuppressClearTimer = null
 
 const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v))
 const range = (p, start, end) => clamp((p - start) / Math.max(0.0001, end - start), 0, 1)
@@ -46,6 +60,87 @@ const nodeVis = (cp, index, total) => {
   return range(cp, start, start + 0.24)
 }
 
+const onTimelinePointerDown = (e) => {
+  if (e.target.closest('a, [data-no-drag]')) return
+  if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return
+  tlPointerDown = true
+  tlPointerId = e.pointerId
+  tlStartX = e.clientX
+  tlStartY = e.clientY
+  tlLastX = e.clientX
+  tlDragDist = 0
+  tlGestureLocked = null
+  tlSuppressClick = false
+}
+
+const onTimelinePointerMove = (e) => {
+  if (!tlPointerDown || e.pointerId !== tlPointerId) return
+  const totalDx = e.clientX - tlStartX
+  const totalDy = e.clientY - tlStartY
+  const dx = e.clientX - tlLastX
+  tlLastX = e.clientX
+  tlDragDist = Math.hypot(totalDx, totalDy)
+  if (!tlGestureLocked && tlDragDist > 8) {
+    if (Math.abs(totalDy) > Math.abs(totalDx) * 1.1) {
+      tlPointerDown = false
+      tlGestureLocked = 'v'
+      tlPointerId = null
+      return
+    }
+    tlGestureLocked = 'h'
+    isTimelineDragging.value = true
+    tlSuppressClick = true
+    if (e.currentTarget && e.currentTarget.setPointerCapture) {
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId)
+      } catch {
+        return
+      }
+    }
+  }
+  if (tlGestureLocked === 'h') {
+    const delta = isDesktop.value ? dx * 1.8 : -dx * 1.5
+    scrollByInstant(delta)
+  }
+}
+
+const onTimelinePointerUp = () => {
+  tlPointerDown = false
+  isTimelineDragging.value = false
+  tlPointerId = null
+  tlGestureLocked = null
+  if (tlSuppressClearTimer) clearTimeout(tlSuppressClearTimer)
+  if (tlSuppressClick) {
+    tlSuppressClearTimer = setTimeout(() => {
+      tlSuppressClick = false
+    }, 80)
+  }
+}
+
+const onTimelineClickCapture = (e) => {
+  if (e.target.closest('[data-no-drag]')) {
+    tlSuppressClick = false
+    if (tlSuppressClearTimer) clearTimeout(tlSuppressClearTimer)
+    return
+  }
+  if (tlSuppressClick) {
+    e.preventDefault()
+    e.stopPropagation()
+    tlSuppressClick = false
+    if (tlSuppressClearTimer) clearTimeout(tlSuppressClearTimer)
+  }
+}
+
+const onTimelineWheel = (e) => {
+  const isHoriz = Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 1
+  const isShiftWheel = e.shiftKey && Math.abs(e.deltaY) > 1
+  if (isHoriz || isShiftWheel) {
+    e.preventDefault()
+    const delta = isHoriz ? e.deltaX : e.deltaY
+    scrollByInstant(delta * 1.8)
+  }
+}
+
 const openMore = (item) => {
   expandedItem.value = item
 }
@@ -59,13 +154,16 @@ const onKeydown = (e) => {
 }
 
 onMounted(() => window.addEventListener('keydown', onKeydown))
-onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKeydown)
+  if (tlSuppressClearTimer) clearTimeout(tlSuppressClearTimer)
+})
 </script>
 
 <template>
   <StickyStageSection
     id="experience"
-    track-height="320vh"
+    :track-height="isDesktop ? '320vh' : '320svh'"
     :has-exit="true"
     exit-direction="left"
     enter-from="bottom-left"
@@ -74,18 +172,27 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
     :exit-start="0.80"
     :z-index="2"
   >
-    <template #default="{ contentProgress, scrollTo }">
-      <div class="mx-auto flex w-full max-w-6xl flex-col justify-center px-4 pb-16 pt-24 sm:px-6 lg:pb-8 lg:pt-20">
+    <template #default="{ contentProgress, enter, scrollTo }">
+      <div class="mx-auto flex w-full max-w-6xl flex-col justify-center px-4 pb-16 pt-20 sm:px-6 lg:pb-8">
         <div class="mb-5">
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-accentInk">
-            {{ site.sections.experience.eyebrow }}
-          </p>
-          <h2 class="mt-0.5 font-display text-4xl font-extrabold uppercase tracking-tight text-ink sm:text-5xl">
-            {{ site.sections.experience.title }}
-          </h2>
+          <SectionTitle
+            :eyebrow="site.sections.experience.eyebrow"
+            :title="site.sections.experience.title"
+            :fill-progress="enter"
+          />
         </div>
 
-        <div class="hidden space-y-5 lg:block">
+        <div
+          class="hidden select-none space-y-5 lg:block"
+          :class="isTimelineDragging ? 'cursor-grabbing' : 'cursor-grab'"
+          style="touch-action: pan-y"
+          @pointerdown="onTimelinePointerDown"
+          @pointermove="onTimelinePointerMove"
+          @pointerup="onTimelinePointerUp"
+          @pointercancel="onTimelinePointerUp"
+          @click.capture="onTimelineClickCapture"
+          @wheel="onTimelineWheel"
+        >
           <div>
             <div class="mb-2 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-accentInk">
               <Icon name="briefcase" :size="14" />
@@ -146,6 +253,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
                   </div>
                   <button
                     type="button"
+                    data-no-drag
                     @click="openMore(workItems[workActiveIdx(contentProgress)])"
                     class="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-4 text-xs font-semibold text-accentInk transition hover:bg-accent hover:text-accentOnFill"
                   >
@@ -230,6 +338,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
                   </div>
                   <button
                     type="button"
+                    data-no-drag
                     @click="openMore(leadershipItems[leadActiveIdx(contentProgress)])"
                     class="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-4 text-xs font-semibold text-accentInk transition hover:bg-accent hover:text-accentOnFill"
                   >
@@ -242,7 +351,16 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
           </div>
         </div>
 
-        <div class="hidden grid-cols-2 gap-4 md:grid lg:hidden">
+        <div
+          class="hidden select-none grid-cols-2 gap-4 md:grid lg:hidden"
+          style="touch-action: pan-y"
+          @pointerdown="onTimelinePointerDown"
+          @pointermove="onTimelinePointerMove"
+          @pointerup="onTimelinePointerUp"
+          @pointercancel="onTimelinePointerUp"
+          @click.capture="onTimelineClickCapture"
+          @wheel="onTimelineWheel"
+        >
           <div class="flex flex-col gap-3">
             <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em] text-accentInk">
               <span>{{ site.labels.workTimeline }}</span>
@@ -276,6 +394,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
                   <div class="flex justify-end">
                     <button
                       type="button"
+                      data-no-drag
                       @click="openMore(workItems[workActiveIdx(contentProgress)])"
                       class="inline-flex min-h-[34px] items-center gap-1 rounded-full border border-accent/40 bg-accent/10 px-3.5 text-xs font-semibold text-accentInk hover:bg-accent hover:text-accentOnFill"
                     >
@@ -326,6 +445,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
                   <div class="flex justify-end">
                     <button
                       type="button"
+                      data-no-drag
                       @click="openMore(leadershipItems[leadActiveIdx(contentProgress)])"
                       class="inline-flex min-h-[34px] items-center gap-1 rounded-full border border-accent/40 bg-accent/10 px-3.5 text-xs font-semibold text-accentInk hover:bg-accent hover:text-accentOnFill"
                     >
@@ -339,10 +459,19 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
           </div>
         </div>
 
-        <div class="space-y-4 md:hidden">
+        <div
+          class="select-none space-y-4 md:hidden"
+          style="touch-action: pan-y"
+          @pointerdown="onTimelinePointerDown"
+          @pointermove="onTimelinePointerMove"
+          @pointerup="onTimelinePointerUp"
+          @pointercancel="onTimelinePointerUp"
+          @click.capture="onTimelineClickCapture"
+        >
           <div class="liquid-glass grid grid-cols-2 gap-1.5 rounded-[20px] p-1">
             <button
               type="button"
+              data-no-drag
               @click="mobileTab = 'work'"
               class="relative z-10 min-h-[40px] rounded-2xl text-xs font-semibold transition"
               :class="mobileTab === 'work' ? 'bg-accent text-accentOnFill' : 'text-ink/80'"
@@ -351,6 +480,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
             </button>
             <button
               type="button"
+              data-no-drag
               @click="mobileTab = 'leadership'"
               class="relative z-10 min-h-[40px] rounded-2xl text-xs font-semibold transition"
               :class="mobileTab === 'leadership' ? 'bg-accent text-accentOnFill' : 'text-ink/80'"
@@ -365,6 +495,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
                 v-for="(item, i) in workItems"
                 :key="item.id"
                 type="button"
+                :aria-label="item.role"
                 @click="pickWork(i, scrollTo)"
                 class="h-2.5 rounded-full transition-all"
                 :class="workActiveIdx(contentProgress) === i ? 'w-10 bg-accent' : 'w-3 bg-ink/20'"
@@ -388,6 +519,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
                   <div class="flex justify-end">
                     <button
                       type="button"
+                      data-no-drag
                       @click="openMore(workItems[workActiveIdx(contentProgress)])"
                       class="inline-flex min-h-[36px] items-center gap-1 rounded-full border border-accent/40 bg-accent/10 px-4 text-xs font-semibold text-accentInk"
                     >
@@ -406,6 +538,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
                 v-for="(item, i) in leadershipItems"
                 :key="item.id"
                 type="button"
+                :aria-label="item.role"
                 @click="pickLead(i, scrollTo)"
                 class="h-2.5 rounded-full transition-all"
                 :class="leadActiveIdx(contentProgress) === i ? 'w-10 bg-accent' : 'w-3 bg-ink/20'"
@@ -434,6 +567,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
                   <div class="flex justify-end">
                     <button
                       type="button"
+                      data-no-drag
                       @click="openMore(leadershipItems[leadActiveIdx(contentProgress)])"
                       class="inline-flex min-h-[36px] items-center gap-1 rounded-full border border-accent/40 bg-accent/10 px-4 text-xs font-semibold text-accentInk"
                     >

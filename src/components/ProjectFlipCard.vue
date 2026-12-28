@@ -55,14 +55,14 @@ const onKeydown = (e) => {
     role="button"
     :aria-pressed="flipped"
     :aria-label="project.title"
-    class="flip h-[24.5rem] w-full cursor-pointer rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:h-[26.5rem]"
+    class="flip h-[23.5rem] w-full cursor-pointer rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:h-[26.5rem]"
     :class="{ 'is-flipped': flipped }"
     @click="onCardClick"
     @keydown="onKeydown"
   >
     <div class="flip-inner relative h-full w-full">
       <div
-        class="flip-face absolute inset-0 flex flex-col justify-between overflow-hidden rounded-3xl border bg-surface p-6 theme-shadow"
+        class="flip-face absolute inset-0 flex flex-col justify-between overflow-hidden rounded-3xl border bg-surface p-4 theme-shadow sm:p-6"
         :class="isCenter ? 'border-accent/50' : 'border-ink/10'"
       >
         <div>
@@ -83,15 +83,15 @@ const onKeydown = (e) => {
             </span>
           </div>
 
-          <h3 class="mt-5 font-display text-3xl font-bold leading-none tracking-tight text-ink">
+          <h3 class="mt-4 font-display text-[1.6rem] font-bold leading-none tracking-tight text-ink sm:mt-5 sm:text-3xl">
             {{ project.title }}
           </h3>
 
-          <p class="mt-3 line-clamp-2 text-sm font-medium text-ink/85">
+          <p class="mt-2.5 line-clamp-2 text-[13px] font-medium text-ink/85 sm:mt-3 sm:text-sm">
             {{ project.tagline }}
           </p>
 
-          <p class="mt-2.5 line-clamp-3 text-sm leading-relaxed text-muted">
+          <p class="mt-2 line-clamp-3 text-[13px] leading-relaxed text-muted sm:mt-2.5 sm:text-sm">
             {{ project.frontSummary }}
           </p>
         </div>
@@ -121,7 +121,7 @@ const onKeydown = (e) => {
       </div>
 
       <div
-        class="flip-face flip-back absolute inset-0 flex flex-col overflow-hidden rounded-3xl border border-accent/60 bg-surface p-6 theme-shadow"
+        class="flip-face flip-back absolute inset-0 flex flex-col overflow-hidden rounded-3xl border border-accent/60 bg-surface p-4 theme-shadow sm:p-6"
       >
         <div class="mb-3 flex items-start justify-between gap-2">
           <h3 class="font-display text-2xl font-bold leading-tight text-ink">
