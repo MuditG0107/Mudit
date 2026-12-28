@@ -186,18 +186,18 @@ onBeforeUnmount(() => {
             </h2>
           </div>
 
-          <div class="liquid-glass inline-flex flex-wrap gap-1.5 rounded-[22px] p-1.5">
+          <div class="liquid-glass grid w-full grid-cols-2 gap-1.5 rounded-[22px] p-1.5 sm:inline-grid sm:w-auto sm:grid-cols-4">
             <button
               v-for="item in filterCounts"
               :key="item.label"
               type="button"
               :aria-pressed="activeFilter === item.label"
               @click="selectFilter(item.label, scrollTo)"
-              class="relative z-10 min-h-[38px] rounded-2xl px-3.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              class="relative z-10 min-h-[40px] whitespace-nowrap rounded-2xl px-3.5 text-center text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               :class="
                 activeFilter === item.label
                   ? 'bg-accent text-accentOnFill theme-shadow-sm'
-                  : 'text-ink/80 hover:bg-accent/15 hover:text-ink'
+                  : 'text-ink/85 hover:bg-accent/15 hover:text-ink'
               "
             >
               {{ item.label }} ({{ item.count }})

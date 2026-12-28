@@ -132,5 +132,8 @@ const strokeProps = {
       <circle cx="18" cy="19" r="3" />
       <path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98" />
     </g>
+    <g v-else-if="name === 'menu'" v-bind="strokeProps">
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </g>
   </svg>
 </template>

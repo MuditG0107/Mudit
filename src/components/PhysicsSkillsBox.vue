@@ -299,8 +299,8 @@ onBeforeUnmount(() => {
 <template>
   <div
     ref="boxRef"
-    class="relative h-[320px] w-full select-none overflow-hidden rounded-[28px] border border-ink/10 bg-surface theme-shadow sm:h-[340px]"
-    style="touch-action: none"
+    class="relative h-[250px] w-full select-none overflow-hidden rounded-[28px] border border-ink/10 bg-surface theme-shadow sm:h-[330px]"
+    style="touch-action: pan-y"
     @pointermove="onPointerMove"
     @pointerup="onPointerUp"
     @pointercancel="onPointerUp"
@@ -329,6 +329,7 @@ onBeforeUnmount(() => {
       class="absolute left-0 top-0 cursor-grab whitespace-nowrap rounded-2xl border border-ink/15 bg-surface2 px-4 py-2.5 text-sm font-semibold text-ink shadow-sm transition-colors duration-200 hover:border-accent hover:bg-accent hover:text-accentOnFill active:cursor-grabbing"
       :class="body.dragging ? 'z-30 border-accent bg-accent text-accentOnFill theme-shadow-sm' : 'z-10'"
       :style="{
+        touchAction: 'none',
         transform: `translate3d(${body.x.toFixed(1)}px, ${body.y.toFixed(1)}px, 0) rotate(${body.rot.toFixed(1)}deg)`
       }"
     >
