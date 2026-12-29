@@ -63,6 +63,24 @@ const nodeVis = (cp, index, total) => {
   return range(cp, start, start + 0.24)
 }
 
+const summaryParts = (item) => {
+  const text = item && item.summary ? String(item.summary) : ''
+  const link = item && item.summaryLink
+  if (!link || !link.text || !link.url) {
+    return { before: text, linkText: '', url: '', after: '' }
+  }
+  const idx = text.indexOf(link.text)
+  if (idx === -1) {
+    return { before: text, linkText: '', url: '', after: '' }
+  }
+  return {
+    before: text.slice(0, idx),
+    linkText: link.text,
+    url: link.url,
+    after: text.slice(idx + link.text.length)
+  }
+}
+
 const onTimelinePointerDown = (e) => {
   if (e.target.closest('a, [data-no-drag]')) return
   if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return
@@ -292,7 +310,15 @@ onBeforeUnmount(() => {
                       </span>
                     </h3>
                     <p class="mt-1.5 text-sm leading-relaxed text-muted">
-                      {{ workItems[workActiveIdx(contentProgress)].summary }}
+                      {{ summaryParts(workItems[workActiveIdx(contentProgress)]).before }}<a
+                        v-if="summaryParts(workItems[workActiveIdx(contentProgress)]).linkText"
+                        :href="summaryParts(workItems[workActiveIdx(contentProgress)]).url"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-no-drag
+                        @click.stop
+                        class="font-medium text-accentInk underline decoration-accent/50 underline-offset-2 transition hover:decoration-accent"
+                      >{{ summaryParts(workItems[workActiveIdx(contentProgress)]).linkText }}</a>{{ summaryParts(workItems[workActiveIdx(contentProgress)]).after }}
                     </p>
                   </div>
                   <button
@@ -377,7 +403,15 @@ onBeforeUnmount(() => {
                       </span>
                     </div>
                     <p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted">
-                      {{ leadershipItems[leadActiveIdx(contentProgress)].summary }}
+                      {{ summaryParts(leadershipItems[leadActiveIdx(contentProgress)]).before }}<a
+                        v-if="summaryParts(leadershipItems[leadActiveIdx(contentProgress)]).linkText"
+                        :href="summaryParts(leadershipItems[leadActiveIdx(contentProgress)]).url"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-no-drag
+                        @click.stop
+                        class="font-medium text-accentInk underline decoration-accent/50 underline-offset-2 transition hover:decoration-accent"
+                      >{{ summaryParts(leadershipItems[leadActiveIdx(contentProgress)]).linkText }}</a>{{ summaryParts(leadershipItems[leadActiveIdx(contentProgress)]).after }}
                     </p>
                   </div>
                   <button
@@ -433,7 +467,15 @@ onBeforeUnmount(() => {
                       {{ workItems[workActiveIdx(contentProgress)].role }}
                     </h3>
                     <p class="text-xs text-muted">{{ workItems[workActiveIdx(contentProgress)].organization }}</p>
-                    <p class="mt-2.5 line-clamp-3 text-xs leading-relaxed text-muted">{{ workItems[workActiveIdx(contentProgress)].summary }}</p>
+                    <p class="mt-2.5 line-clamp-3 text-xs leading-relaxed text-muted">{{ summaryParts(workItems[workActiveIdx(contentProgress)]).before }}<a
+                        v-if="summaryParts(workItems[workActiveIdx(contentProgress)]).linkText"
+                        :href="summaryParts(workItems[workActiveIdx(contentProgress)]).url"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-no-drag
+                        @click.stop
+                        class="font-medium text-accentInk underline decoration-accent/50 underline-offset-2 transition hover:decoration-accent"
+                      >{{ summaryParts(workItems[workActiveIdx(contentProgress)]).linkText }}</a>{{ summaryParts(workItems[workActiveIdx(contentProgress)]).after }}</p>
                   </div>
                   <div class="flex justify-end">
                     <button
@@ -484,7 +526,15 @@ onBeforeUnmount(() => {
                       {{ leadershipItems[leadActiveIdx(contentProgress)].role }}
                     </h3>
                     <p class="text-xs text-muted">{{ leadershipItems[leadActiveIdx(contentProgress)].organization }}</p>
-                    <p class="mt-2.5 line-clamp-3 text-xs leading-relaxed text-muted">{{ leadershipItems[leadActiveIdx(contentProgress)].summary }}</p>
+                    <p class="mt-2.5 line-clamp-3 text-xs leading-relaxed text-muted">{{ summaryParts(leadershipItems[leadActiveIdx(contentProgress)]).before }}<a
+                        v-if="summaryParts(leadershipItems[leadActiveIdx(contentProgress)]).linkText"
+                        :href="summaryParts(leadershipItems[leadActiveIdx(contentProgress)]).url"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-no-drag
+                        @click.stop
+                        class="font-medium text-accentInk underline decoration-accent/50 underline-offset-2 transition hover:decoration-accent"
+                      >{{ summaryParts(leadershipItems[leadActiveIdx(contentProgress)]).linkText }}</a>{{ summaryParts(leadershipItems[leadActiveIdx(contentProgress)]).after }}</p>
                   </div>
                   <div class="flex justify-end">
                     <button
@@ -564,7 +614,15 @@ onBeforeUnmount(() => {
                       {{ workItems[workActiveIdx(contentProgress)].role }}
                     </h3>
                     <p class="text-xs text-muted">{{ workItems[workActiveIdx(contentProgress)].organization }}</p>
-                    <p class="mt-2.5 line-clamp-3 text-sm leading-relaxed text-muted">{{ workItems[workActiveIdx(contentProgress)].summary }}</p>
+                    <p class="mt-2.5 line-clamp-3 text-sm leading-relaxed text-muted">{{ summaryParts(workItems[workActiveIdx(contentProgress)]).before }}<a
+                        v-if="summaryParts(workItems[workActiveIdx(contentProgress)]).linkText"
+                        :href="summaryParts(workItems[workActiveIdx(contentProgress)]).url"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-no-drag
+                        @click.stop
+                        class="font-medium text-accentInk underline decoration-accent/50 underline-offset-2 transition hover:decoration-accent"
+                      >{{ summaryParts(workItems[workActiveIdx(contentProgress)]).linkText }}</a>{{ summaryParts(workItems[workActiveIdx(contentProgress)]).after }}</p>
                   </div>
                   <div class="flex justify-end">
                     <button
@@ -612,7 +670,15 @@ onBeforeUnmount(() => {
                       {{ leadershipItems[leadActiveIdx(contentProgress)].role }}
                     </h3>
                     <p class="text-xs text-muted">{{ leadershipItems[leadActiveIdx(contentProgress)].organization }}</p>
-                    <p class="mt-2.5 line-clamp-3 text-sm leading-relaxed text-muted">{{ leadershipItems[leadActiveIdx(contentProgress)].summary }}</p>
+                    <p class="mt-2.5 line-clamp-3 text-sm leading-relaxed text-muted">{{ summaryParts(leadershipItems[leadActiveIdx(contentProgress)]).before }}<a
+                        v-if="summaryParts(leadershipItems[leadActiveIdx(contentProgress)]).linkText"
+                        :href="summaryParts(leadershipItems[leadActiveIdx(contentProgress)]).url"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-no-drag
+                        @click.stop
+                        class="font-medium text-accentInk underline decoration-accent/50 underline-offset-2 transition hover:decoration-accent"
+                      >{{ summaryParts(leadershipItems[leadActiveIdx(contentProgress)]).linkText }}</a>{{ summaryParts(leadershipItems[leadActiveIdx(contentProgress)]).after }}</p>
                   </div>
                   <div class="flex justify-end">
                     <button
@@ -670,7 +736,15 @@ onBeforeUnmount(() => {
         </div>
 
         <p class="mt-5 text-sm leading-relaxed text-ink/90 sm:text-base">
-          {{ expandedItem.summary }}
+          {{ summaryParts(expandedItem).before }}<a
+            v-if="summaryParts(expandedItem).linkText"
+            :href="summaryParts(expandedItem).url"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-no-drag
+            @click.stop
+            class="font-medium text-accentInk underline decoration-accent/50 underline-offset-2 transition hover:decoration-accent"
+          >{{ summaryParts(expandedItem).linkText }}</a>{{ summaryParts(expandedItem).after }}
         </p>
 
         <ul

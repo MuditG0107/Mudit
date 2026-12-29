@@ -1,26 +1,8 @@
 [
   {
-    "id": "singtech",
-    "title": "SingTech",
-    "tagline": "Multi-agent B2B telecom sales intelligence built for Singtel's SIH 2026 challenge.",
-    "period": "Nov 2026",
-    "status": "Hackathon",
-    "category": ["AI & Agents", "Hackathons"],
-    "frontSummary": "Dual-agent Hunting and Farming workflow with deterministic scoring, zero-hallucination guardrails, and a Streamlit Command Center.",
-    "problem": "Enterprise telecom sales teams struggle to synthesize account signals across new prospects and existing clients without manual digging or unreliable AI summaries.",
-    "solution": "Architected a dual-agent system pairing a Hunting agent (new prospects) and a Farming agent (existing-account expansion) over a SQLite account store. Gemini API handles reasoning under deterministic scoring and strict zero-hallucination guardrails so outputs remain grounded in database facts, surfaced through a Streamlit Command Center.",
-    "highlights": [
-      "Separate Hunting and Farming agent flows tailored to acquisition vs expansion.",
-      "Deterministic scoring paired with database-grounded generation guardrails.",
-      "Interactive Streamlit Command Center built with a six-member cross-border SG-India team."
-    ],
-    "techStack": ["Python", "Gemini API", "SQLite", "Streamlit", "Multi-Agent"],
-    "githubUrl": "https://github.com/MuditG0107/SingTech",
-    "liveUrl": ""
-  },
-  {
     "id": "agentic-quant-pipeline",
     "title": "Agentic Quantitative Research Pipeline",
+    "industry": "Quantitative Finance",
     "tagline": "22-subagent Google Antigravity architecture connecting WorldQuant BRAIN and Gemini Notebook via MCPs.",
     "period": "May 2026 – Present",
     "status": "Architecture",
@@ -38,27 +20,69 @@
     "liveUrl": ""
   },
   {
-    "id": "university-module-orchestrator",
-    "title": "University Module Agentic Orchestrator",
-    "tagline": "Local multi-agent study and coding-lab grading workflow over an FTS5-indexed module workspace.",
-    "period": "2026 – Present",
-    "status": "In Progress",
-    "category": ["AI & Agents", "In Progress"],
-    "frontSummary": "Conversational manager agent routing lecture slides, labs, quizzes, and readings to four specialized subagents.",
-    "problem": "Course materials are scattered across slide decks, lab specs, quizzes, and readings, making structured revision and reliable practice grading slow and fragmented.",
-    "solution": "Building a local manager agent backed by a SQLite FTS5-indexed module workspace that routes requests to four specialized subagents: Master Deck Builder (Markdown/.pptx), Practice Exam Generator, Coding Lab Grader (deterministic Python/Java subprocess test sandbox plus LLM rubric feedback), and Gemini Notebook Prep Packager.",
+    "id": "mod-bot",
+    "title": "Mod-Bot",
+    "industry": "EdTech",
+    "tagline": "Local-only multi-agent university module study and coding-lab grading studio.",
+    "period": "Dec 2026",
+    "status": "Open Source",
+    "category": ["AI & Agents", "Open Source"],
+    "frontSummary": "Indexes slides, labs, and past papers with zero-token SQLite FTS5, then dispatches four study bots and custom Quick Bots across Antigravity, CLI agents, or Gemini API.",
+    "problem": "Course materials are scattered across slides, labs, syllabi, and past papers, while cloud study tools risk altering files or burning token quotas on unchanged documents.",
+    "solution": "Built a local FastAPI + Vue 3 studio and native Antigravity MCP App plugin guarded by PathGuard read-only containment and zero-token SQLite FTS5 indexing. A Pre-Flight approval gate routes scoped module digests across three engines (Antigravity, Claude/Codex/Gemini CLI/Cursor, or Gemini API) to four core bots—Master Deck (.pptx), Practice Exam PDFs, Coding Lab Grader, and NotebookLM Prep Pack—plus reusable Quick Bots.",
     "highlights": [
-      "Fast local full-text retrieval over slides, labs, quizzes, and readings via SQLite FTS5.",
-      "Deterministic Python/Java subprocess test sandbox paired with LLM rubric feedback.",
-      "Automated generation of consolidated .pptx decks, practice exams, and study prep packs."
+      "Strict PathGuard containment keeps original course folders read-only with zero-token local FTS5 indexing.",
+      "Triple execution engine: native Antigravity MCP App plugin, 1-click CLI agents, or direct Gemini API.",
+      "Generates styled 16:9 .pptx master decks, mirrored practice exams, code reviews, and NotebookLM packs."
     ],
-    "techStack": ["Python", "Java", "SQLite FTS5", "Multi-Agent", "python-pptx", "Gemini"],
-    "githubUrl": "",
+    "techStack": ["Python", "FastAPI", "SQLite FTS5", "MCP Apps", "Vue 3", "Pydantic v2"],
+    "githubUrl": "https://github.com/MuditG0107/ModAgent",
+    "liveUrl": ""
+  },
+  {
+    "id": "tradehelm",
+    "title": "TradeHelm",
+    "industry": "Maritime & Logistics",
+    "tagline": "Autonomous maritime disruption and 2026 EU carbon-adjusted voyage optimization copilot.",
+    "period": "Dec 2026",
+    "status": "Open Source",
+    "category": ["AI & Agents", "Open Source"],
+    "frontSummary": "Pairs Google ADK adversarial negotiation agents with a pure deterministic voyage, EU ETS, and FuelEU Maritime simulator plus HITL trader checkpoints.",
+    "problem": "Maritime disruptions entangle commercial Net TCE economics, unstructured Charter Party PDF legal clauses, and 2026 EU ETS and FuelEU Maritime carbon penalties that static dashboards leave operators to reconcile manually.",
+    "solution": "Engineered a neuro-symbolic Google ADK multi-agent system combining dynamic routing, parallel ReAct investigation over SQLite and Charter Party PDF FTS5 RAG, and an adversarial Commercial Trader vs. Compliance Critic negotiation loop backed by a pure deterministic Python voyage/emissions simulator (zero LLM mental math) with stateful HITL trader renegotiation.",
+    "highlights": [
+      "Four native Google ADK patterns: Coordinator-Dispatcher, ParallelAgent, LoopAgent vetoes, and HITL checkpointing.",
+      "Pure deterministic physics & carbon engine covering cubic fuel burn, 2026 EU ETS, FuelEU penalties, and Net TCE.",
+      "Charter Party PDF FTS5 RAG cites exact clause pages and persists trader counter-constraints in SQLite."
+    ],
+    "techStack": ["Google ADK", "Python", "SQLite FTS5", "Pydantic v2", "Streamlit", "Plotly"],
+    "githubUrl": "https://github.com/MuditG0107/CargoHelm",
+    "liveUrl": ""
+  },
+  {
+    "id": "singtech",
+    "title": "SingTech",
+    "industry": "Telecommunications",
+    "tagline": "Multi-agent B2B telecom sales intelligence built for Singtel's SIH 2026 challenge.",
+    "period": "Nov 2026",
+    "status": "Hackathon",
+    "category": ["AI & Agents", "Hackathons"],
+    "frontSummary": "Dual-agent Hunting and Farming workflow with deterministic scoring, zero-hallucination guardrails, and a Streamlit Command Center.",
+    "problem": "Enterprise telecom sales teams struggle to synthesize account signals across new prospects and existing clients without manual digging or unreliable AI summaries.",
+    "solution": "Architected a dual-agent system pairing a Hunting agent (new prospects) and a Farming agent (existing-account expansion) over a SQLite account store. Gemini API handles reasoning under deterministic scoring and strict zero-hallucination guardrails so outputs remain grounded in database facts, surfaced through a Streamlit Command Center.",
+    "highlights": [
+      "Separate Hunting and Farming agent flows tailored to acquisition vs expansion.",
+      "Deterministic scoring paired with database-grounded generation guardrails.",
+      "Interactive Streamlit Command Center built with a six-member cross-border SG-India team."
+    ],
+    "techStack": ["Python", "Gemini API", "SQLite", "Streamlit", "Multi-Agent"],
+    "githubUrl": "https://github.com/MuditG0107/SingTech",
     "liveUrl": ""
   },
   {
     "id": "citadel-terminal",
     "title": "APAC Terminal 2026 · Citadel",
+    "industry": "Quantitative Finance",
     "tagline": "Algorithmic game-theory strategies engineered for Correlation One's Terminal portal.",
     "period": "Apr 2026",
     "status": "Hackathon",
@@ -76,8 +100,29 @@
     "liveUrl": ""
   },
   {
+    "id": "vibe-coding-ideathon",
+    "title": "Vibe Coding Ideathon · AWS × Cognizant × SGCC",
+    "industry": "HealthTech",
+    "tagline": "Mental-health application prototyped in 20 minutes inside an AWS environment.",
+    "period": "Apr 2026",
+    "status": "Hackathon",
+    "category": ["Hackathons", "AI & Agents"],
+    "frontSummary": "Rapid AI-assisted prototype integrating provided foundation models under extreme time pressure.",
+    "problem": "Prove how quickly a usable, supportive mental-health experience can move from blank slate to interactive prototype.",
+    "solution": "Leveraged AI-assisted development workflows and integrated provided AI models inside an AWS environment to ship a working prototype in 20 minutes.",
+    "highlights": [
+      "End-to-end working prototype delivered within a 20-minute build window.",
+      "Direct integration of cloud-hosted AI models on AWS.",
+      "Demonstrated pragmatic AI-native rapid prototyping velocity."
+    ],
+    "techStack": ["AWS", "Generative AI", "AI-Assisted Dev"],
+    "githubUrl": "",
+    "liveUrl": ""
+  },
+  {
     "id": "project-cool",
     "title": "Project COOL · Hack For Cities",
+    "industry": "CleanTech & Energy",
     "tagline": "AI-driven energy-flexibility trading platform for commercial buildings.",
     "period": "Feb 2026",
     "status": "Hackathon",
@@ -95,22 +140,23 @@
     "liveUrl": ""
   },
   {
-    "id": "vibe-coding-ideathon",
-    "title": "Vibe Coding Ideathon · AWS × Cognizant × SGCC",
-    "tagline": "Mental-health application prototyped in 20 minutes inside an AWS environment.",
-    "period": "Apr 2026",
+    "id": "psa-code-sprint-2025",
+    "title": "PSA Code Sprint 2025",
+    "industry": "HR Tech",
+    "tagline": "AI-powered employee career development, coaching, and leadership potential platform for PSA.",
+    "period": "2025",
     "status": "Hackathon",
     "category": ["Hackathons", "AI & Agents"],
-    "frontSummary": "Rapid AI-assisted prototype integrating provided foundation models under extreme time pressure.",
-    "problem": "Prove how quickly a usable, supportive mental-health experience can move from blank slate to interactive prototype.",
-    "solution": "Leveraged AI-assisted development workflows and integrated provided AI models inside an AWS environment to ship a working prototype in 20 minutes.",
+    "frontSummary": "Full-stack React, FastAPI, and SQL Server app combining an AI career coach, personalized growth dashboard, and ML leadership predictor.",
+    "problem": "Large enterprise workforces struggle to give employees personalized career path visibility, proactive well-being coaching, and data-backed leadership readiness signals.",
+    "solution": "Built a full-stack web platform pairing a React employee dashboard with a Python FastAPI backend and Microsoft SQL Server database. Integrates a conversational AI assistant for career coaching and well-being alongside tailored career path recommendations and a trained scikit-learn leadership potential model.",
     "highlights": [
-      "End-to-end working prototype delivered within a 20-minute build window.",
-      "Direct integration of cloud-hosted AI models on AWS.",
-      "Demonstrated pragmatic AI-native rapid prototyping velocity."
+      "Conversational AI assistant tailored for employee career coaching and workplace well-being.",
+      "Trained Python ML leadership potential predictor backed by Microsoft SQL Server data.",
+      "End-to-end React + FastAPI full-stack build delivered for PSA Code Sprint 2025."
     ],
-    "techStack": ["AWS", "Generative AI", "AI-Assisted Dev"],
-    "githubUrl": "",
+    "techStack": ["React", "FastAPI", "Python", "SQL Server", "Machine Learning"],
+    "githubUrl": "https://github.com/MuditG0107/psa_code_sprint_2025",
     "liveUrl": ""
   }
 ]

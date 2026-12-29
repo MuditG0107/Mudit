@@ -42,11 +42,20 @@ const matchesFilter = (p, f) =>
   f === 'All' || (Array.isArray(p.category) && p.category.includes(f)) || p.status === f
 
 const filterCounts = computed(() =>
-  site.projectFilters.map((label) => ({
-    label,
-    count: projects.filter((p) => matchesFilter(p, label)).length
-  }))
+  site.projectFilters
+    .map((label) => ({
+      label,
+      count: projects.filter((p) => matchesFilter(p, label)).length
+    }))
+    .filter((item) => item.label === 'All' || item.count > 0)
 )
+
+const filterGridClass = computed(() => {
+  const n = filterCounts.value.length
+  if (n <= 3) return 'grid-cols-3 sm:grid-cols-3'
+  if (n === 4) return 'grid-cols-2 sm:grid-cols-4'
+  return 'grid-cols-2 sm:grid-cols-5'
+})
 
 const filteredProjects = computed(() =>
   projects.filter((p) => matchesFilter(p, activeFilter.value))
@@ -322,7 +331,10 @@ onBeforeUnmount(() => {
             :fill-progress="enter"
           />
 
-          <div class="liquid-glass grid w-full grid-cols-2 gap-1.5 rounded-[22px] p-1.5 sm:inline-grid sm:w-auto sm:grid-cols-4">
+          <div
+            class="liquid-glass grid w-full gap-1.5 rounded-[22px] p-1.5 sm:inline-grid sm:w-auto"
+            :class="filterGridClass"
+          >
             <button
               v-for="item in filterCounts"
               :key="item.label"

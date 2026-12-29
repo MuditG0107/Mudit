@@ -6,7 +6,11 @@
     "period": "May 2026 – Present",
     "location": "Singapore",
     "type": "work",
-    "summary": "Models, backtests, and submits quantitative finance alphas while engineering an automated multi-agent research workflow.",
+    "summary": "Part of the BRAIN Research Consultant Program. Models, backtests, and submits quantitative finance alphas while engineering an automated multi-agent research workflow.",
+    "summaryLink": {
+      "text": "BRAIN Research Consultant Program",
+      "url": "https://worldquantbrain.com/consultant"
+    },
     "highlights": [
       "Built a 22-subagent Google Antigravity workflow connecting WorldQuant BRAIN and Gemini Notebook via MCPs to filter research papers against platform documentation.",
       "Persisted alphas and scores in SQLite to prevent duplicates and inform subsequent iteration loops.",

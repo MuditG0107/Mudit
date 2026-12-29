@@ -56,7 +56,7 @@
       "ecosystemHeading": "Ecosystem Presence"
     }
   },
-  "projectFilters": ["All", "AI & Agents", "Hackathons", "In Progress"],
+  "projectFilters": ["All", "AI & Agents", "Open Source", "Hackathons", "In Progress"],
   "carousel": {
     "autoRotate": true,
     "degreesPerSecond": 16

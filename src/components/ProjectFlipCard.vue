@@ -20,6 +20,7 @@ watch(
 )
 
 const statusClasses = {
+  'Open Source': 'bg-accent text-accentOnFill',
   Shipped: 'bg-accent text-accentOnFill',
   'In Progress': 'border border-accent/55 bg-accent/15 text-accentInk',
   Architecture: 'border border-accent/60 bg-accent/10 text-accentInk',
@@ -83,7 +84,15 @@ const onKeydown = (e) => {
             </span>
           </div>
 
-          <h3 class="mt-4 font-display text-[1.6rem] font-bold leading-none tracking-tight text-ink sm:mt-5 sm:text-3xl">
+          <p
+            v-if="project.industry"
+            class="mt-2.5 inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-accentInk"
+          >
+            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-accent/80" aria-hidden="true" />
+            <span>{{ project.industry }}</span>
+          </p>
+
+          <h3 class="mt-1.5 font-display text-[1.6rem] font-bold leading-none tracking-tight text-ink sm:mt-2 sm:text-3xl">
             {{ project.title }}
           </h3>
 
@@ -124,9 +133,17 @@ const onKeydown = (e) => {
         class="flip-face flip-back absolute inset-0 flex flex-col overflow-hidden rounded-3xl border border-accent/60 bg-surface p-4 theme-shadow sm:p-6"
       >
         <div class="mb-3 flex items-start justify-between gap-2">
-          <h3 class="font-display text-2xl font-bold leading-tight text-ink">
-            {{ project.title }}
-          </h3>
+          <div class="min-w-0">
+            <p
+              v-if="project.industry"
+              class="mb-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-accentInk"
+            >
+              {{ project.industry }}
+            </p>
+            <h3 class="font-display text-2xl font-bold leading-tight text-ink">
+              {{ project.title }}
+            </h3>
+          </div>
           <button
             type="button"
             :aria-label="labels.flipBack"
