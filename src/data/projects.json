@@ -3,20 +3,20 @@
     "id": "agentic-quant-pipeline",
     "title": "Agentic Quantitative Research Pipeline",
     "industry": "Quantitative Finance",
-    "tagline": "22-subagent Google Antigravity architecture connecting WorldQuant BRAIN and Gemini Notebook via MCPs.",
+    "tagline": "Multi-subagent Google Antigravity architecture connecting WorldQuant BRAIN and Gemini Notebook via MCPs.",
     "period": "May 2026 – Present",
     "status": "Architecture",
     "category": ["AI & Agents"],
     "frontSummary": "Automates paper filtering, alpha generation, testing, memory logging, and async submission review reporting.",
     "problem": "Quantitative alpha research involves repetitive literature triage, duplicate idea testing, and manual tracking across simulation runs.",
-    "solution": "Designed a 22-subagent orchestration pipeline in Google Antigravity linking WorldQuant BRAIN and Gemini Notebook through Model Context Protocols (MCPs). Research papers are filtered against platform docs before generating and testing alphas, with SQLite state memory eliminating duplicates and async review reports closing the learning loop.",
+    "solution": "Designed a Multi-subagent orchestration pipeline in Google Antigravity linking WorldQuant BRAIN and Gemini Notebook through Model Context Protocols (MCPs). Research papers are filtered against platform docs before generating and testing alphas, with SQLite state memory eliminating duplicates and async review reports closing the learning loop.",
     "highlights": [
       "MCP-linked literature filtering against live platform documentation.",
       "SQLite state memory tracking tested alphas and scores across iterations.",
       "Asynchronous submission review reports for unsupervised learning cycles."
     ],
     "techStack": ["Google Antigravity", "MCP", "Gemini Notebook", "WorldQuant BRAIN", "SQLite", "Python"],
-    "githubUrl": "https://github.com/MuditG0107/agentic-quant-research-architecture",
+    "githubUrl": "https://github.com/MuditG0107/agentic-worldquant-research-architecture",
     "liveUrl": ""
   },
   {

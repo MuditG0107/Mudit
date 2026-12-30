@@ -12,13 +12,13 @@
       "url": "https://worldquantbrain.com/consultant"
     },
     "highlights": [
-      "Built a 22-subagent Google Antigravity workflow connecting WorldQuant BRAIN and Gemini Notebook via MCPs to filter research papers against platform documentation.",
+      "Built a multi-subagent Google Antigravity workflow connecting WorldQuant BRAIN and Gemini Notebook via MCPs to filter research papers against platform documentation.",
       "Persisted alphas and scores in SQLite to prevent duplicates and inform subsequent iteration loops.",
       "Generated asynchronous submission review reports to analyze performance without supervising every run.",
       "Placed Top 20% globally in Stage 1 of WorldQuant IQC 2026, advancing to Stage 2."
     ],
     "skills": ["Google Antigravity", "MCP", "SQLite", "Gemini Notebook", "Quantitative Research"],
-    "url": "https://github.com/MuditG0107/agentic-quant-research-architecture"
+    "url": "https://github.com/MuditG0107/agentic-worldquant-research-architecture"
   },
   {
     "id": "manulife-cpmo",
